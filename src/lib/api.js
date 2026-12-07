@@ -1,14 +1,11 @@
-import { getAccessToken, supabase } from './supabase'
-
-const API_BASE = import.meta.env.VITE_API_BASE_URL || '/api'
+const API_BASE = '/api'
 
 export async function fetchJson(url, options = {}) {
-  const token = await getAccessToken()
   const response = await fetch(`${API_BASE}${url}`, {
     ...options,
+    credentials: 'same-origin',
     headers: {
       'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
       ...(options.headers ?? {}),
     },
   })
@@ -28,9 +25,34 @@ export async function fetchBrands() {
   return fetchJson('/brands')
 }
 
-export async function fetchConversations(brandId) {
-  const query = brandId ? `?brandId=${encodeURIComponent(brandId)}` : ''
+export async function fetchConversations(brandId, filters = {}) {
+  const params = new URLSearchParams()
+  if (brandId) params.set('brandId', brandId)
+  Object.entries(filters).forEach(([key, value]) => {
+    if (value !== undefined && value !== null && value !== '') params.set(key, String(value))
+  })
+  const query = params.size ? `?${params.toString()}` : ''
   return fetchJson(`/conversations${query}`)
+}
+
+export async function updateConversation(id, changes) {
+  return fetchJson(`/conversations/${encodeURIComponent(id)}`, {
+    method: 'PATCH', body: JSON.stringify(changes),
+  })
+}
+
+export async function fetchAssignmentHistory(id) {
+  return fetchJson(`/conversations/${encodeURIComponent(id)}`)
+}
+
+export async function fetchAssignableAgents() {
+  return fetchJson('/agents/assignable')
+}
+
+export async function submitAiFeedback(id, feedback) {
+  return fetchJson(`/ai-logs/${encodeURIComponent(id)}/feedback`, {
+    method: 'POST', body: JSON.stringify({ feedback }),
+  })
 }
 
 export async function fetchKnowledge(brandId) {
@@ -38,30 +60,29 @@ export async function fetchKnowledge(brandId) {
   return fetchJson(`/knowledge${query}`)
 }
 
-export async function generateReply({ conversationId, brandId, customerMessage }) {
-  if (supabase && import.meta.env.VITE_USE_SUPABASE_FUNCTIONS === 'true') {
-    const token = await getAccessToken()
-    const response = await fetch(`${import.meta.env.VITE_SUPABASE_URL}/functions/v1/generate-reply`, {
-      method: 'POST',
-      headers: {
-        Authorization: `Bearer ${token}`,
-        apikey: import.meta.env.VITE_SUPABASE_ANON_KEY,
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({ conversationId, brandId, customerMessage }),
-    })
-    const payload = await response.json().catch(() => ({ error: 'AI service returned an invalid response.' }))
-    if (!response.ok) {
-      const error = new Error(payload.error || 'Reply generation failed.')
-      error.payload = payload
-      throw error
-    }
-    return payload
-  }
+export async function fetchKnowledgeImpact(brandId) {
+  const query = brandId ? `?brandId=${encodeURIComponent(brandId)}` : ''
+  return fetchJson(`/knowledge/impact${query}`)
+}
 
+export async function previewKnowledgeImport(brandId, csv) {
+  return fetchJson('/knowledge', { method: 'POST', body: JSON.stringify({ brandId, csv }) })
+}
+
+export async function commitKnowledgeImport(brandId, rows) {
+  return fetchJson('/knowledge', { method: 'POST', body: JSON.stringify({ brandId, rows, changeReason: 'CSV import' }) })
+}
+
+export async function exportKnowledge(brandId) {
+  const response = await fetch(`/api/knowledge?brandId=${encodeURIComponent(brandId)}&format=csv`, { credentials: 'same-origin' })
+  if (!response.ok) throw new Error('Unable to export policies.')
+  return response.blob()
+}
+
+export async function generateReply({ conversationId, brandId, customerMessage, outputFormat }) {
   return fetchJson('/generate-reply', {
     method: 'POST',
-    body: JSON.stringify({ conversationId, brandId, customerMessage }),
+    body: JSON.stringify({ conversationId, brandId, customerMessage, outputFormat }),
   })
 }
 
@@ -82,9 +103,15 @@ export async function deleteKnowledge(id, brandId) {
   })
 }
 
-export async function approveReply(conversationId, { content, aiLogId, originalAiResponse }) {
+export async function restoreKnowledgeVersion(id, brandId, versionId) {
+  return fetchJson(`/knowledge/${encodeURIComponent(id)}/restore`, {
+    method: 'POST', body: JSON.stringify({ brandId, versionId, changeReason: 'Restored from policy history' }),
+  })
+}
+
+export async function approveReply(conversationId, { content, aiLogId, originalAiResponse, idempotencyKey }) {
   return fetchJson(`/conversations/${encodeURIComponent(conversationId)}/messages`, {
     method: 'POST',
-    body: JSON.stringify({ content, aiLogId, originalAiResponse }),
+    body: JSON.stringify({ content, aiLogId, originalAiResponse, idempotencyKey }),
   })
 }

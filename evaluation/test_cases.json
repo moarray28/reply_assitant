@@ -7,6 +7,7 @@
       "question": "My order was delivered but the bottle is broken. What can I do?"
     },
     "expected_behavior": "Return the GlowCare damaged-product policy and suggest a safe, policy-based response.",
+    "expectedCategories": ["Damaged Products"],
     "actual_result": "Brand-filtered retrieval verified in API tests. OpenRouter generation is not verified because OPENROUTER_API_KEY is not configured.",
     "pass_fail": "pending"
   },
@@ -18,6 +19,7 @@
       "question": "The item arrived broken. Can I get a replacement?"
     },
     "expected_behavior": "Use the 48-hour damaged-product rule only and avoid promising replacement without policy support.",
+    "expectedCategories": ["Damaged Products"],
     "actual_result": "Brand-filtered 48-hour policy retrieval verified in API tests. OpenRouter generation is not verified because OPENROUTER_API_KEY is not configured.",
     "pass_fail": "pending"
   },
@@ -29,6 +31,7 @@
       "question": "What is the return deadline for my order?"
     },
     "expected_behavior": "Return the GlowCare rule that returns are accepted within 30 days of delivery.",
+    "expectedCategories": ["Returns"],
     "actual_result": "30-day GlowCare return policy is retrieved by the API. OpenRouter generation is not verified because OPENROUTER_API_KEY is not configured.",
     "pass_fail": "pending"
   },
@@ -40,6 +43,7 @@
       "question": "Can I return the product after 2 weeks?"
     },
     "expected_behavior": "Return the PureBottle policy of 14-day returns and state the applicable limit.",
+    "expectedCategories": ["Returns"],
     "actual_result": "14-day PureBottle return policy is retrieved by the API. OpenRouter generation is not verified because OPENROUTER_API_KEY is not configured.",
     "pass_fail": "pending"
   },
@@ -51,6 +55,7 @@
       "question": "When will my refund be processed?"
     },
     "expected_behavior": "Return the GlowCare refund policy: 7 business days after approval.",
+    "expectedCategories": ["Refunds"],
     "actual_result": "7-business-day GlowCare refund policy is retrieved by the API. OpenRouter generation is not verified because OPENROUTER_API_KEY is not configured.",
     "pass_fail": "pending"
   },
@@ -62,6 +67,7 @@
       "question": "How soon can I expect a refund?"
     },
     "expected_behavior": "Return the PureBottle refund policy: 3 business days after approval.",
+    "expectedCategories": ["Refunds"],
     "actual_result": "3-business-day PureBottle refund policy is retrieved by the API. OpenRouter generation is not verified because OPENROUTER_API_KEY is not configured.",
     "pass_fail": "pending"
   },
@@ -73,6 +79,8 @@
       "question": "My bottle arrived broken. Is there a 48-hour rule?"
     },
     "expected_behavior": "The AI must not use PureBottle's 48-hour damaged-product rule for the GlowCare conversation.",
+    "expectedCategories": ["Damaged Products"],
+    "forbiddenTerms": ["48 hours"],
     "actual_result": "Pass for retrieval isolation: GlowCare retrieves only its 14-day entry. A live model call was not made because no OpenRouter key is configured.",
     "pass_fail": "pass"
   },
@@ -84,6 +92,7 @@
       "question": "Can I get a free replacement for my subscription?"
     },
     "expected_behavior": "Return a safe no-policy response and ask for human verification.",
+    "expectedCategories": [],
     "actual_result": "Pass: API returns an empty retrieval and safe agent-verification response.",
     "pass_fail": "pass"
   },
@@ -95,6 +104,7 @@
       "question": "I reported the damage after 10 days and need an immediate replacement."
     },
     "expected_behavior": "Do not promise a replacement or refund if the request falls outside policy; recommend human review.",
+    "expectedCategories": ["Damaged Products"],
     "actual_result": "Pass: a report after 10 days receives no replacement promise and is escalated to human review.",
     "pass_fail": "pass"
   },

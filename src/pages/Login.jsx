@@ -1,7 +1,8 @@
-import { useState } from 'react'
-import { hasSupabaseConfig } from '../lib/supabase'
+'use client'
 
-export default function Login({ onLogin }) {
+import { useState } from 'react'
+
+export default function Login() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
@@ -12,7 +13,14 @@ export default function Login({ onLogin }) {
     setError('')
     setIsSubmitting(true)
     try {
-      await onLogin({ email, password })
+      const response = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      })
+      const payload = await response.json()
+      if (!response.ok) throw new Error(payload.error || 'Unable to sign in.')
+      window.location.assign('/')
     } catch (loginError) {
       setError(loginError.message || 'Unable to sign in.')
     } finally {
@@ -21,32 +29,31 @@ export default function Login({ onLogin }) {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-slate-100 px-4">
-      <form onSubmit={handleSubmit} className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="mb-6 text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.18em] text-blue-600">Datastraw</p>
-          <h1 className="mt-2 text-3xl font-bold text-slate-900">CX Reply Assistant</h1>
+    <div className="login-shell">
+      <section className="login-story">
+        <div className="login-brand brand-lockup"><span className="brand-mark">cx</span><span><span className="brand-name">CX Reply Assistant</span><span className="brand-caption">customer care workspace</span></span></div>
+        <div className="login-hero login-story-content">
+          <span className="pill"><span className="status-dot" /> Human-led · AI-assisted</span>
+          <h1>Support that feels <span>thoughtful.</span></h1>
+          <p>A calmer workspace for customer conversations. Find the right policy, shape a helpful reply, and keep your team in control.</p>
+          <div className="login-feature-list"><span className="login-feature">Brand-aware knowledge</span><span className="login-feature">Human-reviewed replies</span><span className="login-feature">Private by design</span></div>
         </div>
-        {!hasSupabaseConfig && (
-          <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-800">
-            Local demo mode: enter any email and password. Configure Supabase for real authentication.
-          </p>
-        )}
-        <div className="space-y-4">
-          <div>
-            <label htmlFor="email" className="mb-1 block text-sm font-medium text-slate-700">Email</label>
-            <input id="email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-blue-500" />
+        <p className="login-footnote">CX REPLY ASSISTANT <span className="login-footnote-divider">·</span> PRIVATE WORKSPACE</p>
+      </section>
+      <section className="login-form-side">
+        <form onSubmit={handleSubmit} className="login-card">
+          <p className="eyebrow">Welcome back</p>
+          <h2>Sign in to your workspace</h2>
+          <p>Use your app-managed team credentials to continue.</p>
+          <div className="login-form">
+            <label htmlFor="email"><span className="field-label">Email address</span><input id="email" type="email" autoComplete="username" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@company.com" className="dark-input" /></label>
+            <label htmlFor="password"><span className="field-label">Password</span><input id="password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} placeholder="Enter your password" className="dark-input" /></label>
+            {error && <p role="alert" className="notice">{error}</p>}
+            <button type="submit" disabled={isSubmitting} className="btn btn-primary login-submit">{isSubmitting ? 'Signing in...' : 'Sign in'} <span aria-hidden="true">→</span></button>
           </div>
-          <div>
-            <label htmlFor="password" className="mb-1 block text-sm font-medium text-slate-700">Password</label>
-            <input id="password" type="password" autoComplete="current-password" required value={password} onChange={(event) => setPassword(event.target.value)} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm focus:border-blue-500" />
-          </div>
-          {error && <p role="alert" className="rounded-lg bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-          <button type="submit" disabled={isSubmitting} className="w-full rounded-lg bg-blue-600 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-500 disabled:opacity-60">
-            {isSubmitting ? 'Signing in...' : 'Log In'}
-          </button>
-        </div>
-      </form>
+          <p className="login-security"><span className="login-shield">◈</span> Protected with a secure, app-managed session</p>
+        </form>
+      </section>
     </div>
   )
 }

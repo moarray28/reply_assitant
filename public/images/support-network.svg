@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="thread" x1="114" y1="90" x2="1060" y2="795" gradientUnits="userSpaceOnUse"><stop stop-color="#9CE6D7" stop-opacity=".05"/><stop offset=".5" stop-color="#62C6B2" stop-opacity=".36"/><stop offset="1" stop-color="#D2E6C1" stop-opacity=".07"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 370 -470 0 816 430)" gradientUnits="userSpaceOnUse"><stop stop-color="#53BFA9" stop-opacity=".2"/><stop offset="1" stop-color="#53BFA9" stop-opacity="0"/></radialGradient>
+    <pattern id="grain" width="88" height="88" patternUnits="userSpaceOnUse"><circle cx="7" cy="10" r="1" fill="#D8F2E9" fill-opacity=".12"/><circle cx="64" cy="48" r="1" fill="#D8F2E9" fill-opacity=".08"/><circle cx="35" cy="76" r=".8" fill="#D8F2E9" fill-opacity=".1"/></pattern>
+  </defs>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  <g stroke="url(#thread)" stroke-width="1.4">
+    <path d="M760 98c-92 67-81 143 26 195 109 53 123 111 41 174-83 64-69 125 42 181 92 46 104 100 38 162"/>
+    <path d="M930 26c-83 78-67 145 48 203 110 56 116 112 18 168-101 57-91 118 29 180 102 53 104 114 8 194"/>
+    <path d="M1080 82c-71 81-49 147 65 199"/>
+    <path d="M650 202c82-17 128 11 138 83 10 73 54 101 132 83 81-19 130 12 147 91 15 74 55 104 120 92"/>
+    <path d="M583 337c102-30 157-2 163 84 7 86 57 119 151 98 96-20 151 15 164 104 12 82 53 116 123 102"/>
+    <path d="M630 516c100-32 157-5 172 82 14 88 67 118 158 89 92-29 147 5 166 101"/>
+    <path d="M719 677c94-47 151-28 171 58 19 81 70 106 152 74 78-30 132-4 162 77"/>
+    <path d="M796 90c33 56 78 73 136 51 57-22 103-5 137 51"/>
+  </g>
+  <g fill="#A6E6D8" fill-opacity=".55"><circle cx="760" cy="98" r="3"/><circle cx="827" cy="467" r="4"/><circle cx="908" cy="708" r="3"/><circle cx="930" cy="26" r="3"/><circle cx="996" cy="397" r="4"/><circle cx="1025" cy="577" r="3"/><circle cx="650" cy="202" r="3"/><circle cx="920" cy="368" r="4"/><circle cx="1187" cy="461" r="3"/><circle cx="583" cy="337" r="3"/><circle cx="897" cy="519" r="4"/><circle cx="1184" cy="721" r="3"/><circle cx="630" cy="516" r="3"/><circle cx="960" cy="687" r="4"/><circle cx="719" cy="677" r="3"/></g>
+  <rect width="1200" height="900" fill="url(#grain)"/>
+</svg>

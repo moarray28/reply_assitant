@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { outOfPolicyResponse, retrieveKnowledge, unsupportedResponse } from '../src/lib/retrieval.js'
+import { assessEvidence, outOfPolicyResponse, rankIntent, retrieveKnowledge, unsupportedResponse } from '../src/lib/retrieval.js'
 import { knowledgeByBrand } from '../src/data/mockData.js'
 
 test('retrieves only the selected brand damaged-product policy', () => {
@@ -38,4 +38,19 @@ test('does not promise a remedy when the damaged report is outside the policy wi
   const response = outOfPolicyResponse(policy, 'I reported damage after 10 days and need a replacement.')
   assert.match(response, /outside that window/)
   assert.match(response, /can't promise a replacement/i)
+})
+
+test('ranks intent and provides a bounded confidence signal', () => {
+  const result = rankIntent('When will I get my refund?')
+  assert.equal(result.intent, 'refund')
+  assert.ok(result.confidence >= 0.6 && result.confidence <= 0.98)
+  assert.deepEqual(result.ranking[0], { intent: 'refund', score: 1 })
+})
+
+test('requires employee review for high-risk or weak-evidence cases', () => {
+  const intent = rankIntent('I am injured by this product and want legal action')
+  const result = assessEvidence(knowledgeByBrand['brand-glowcare'], intent)
+  assert.equal(result.canDraft, false)
+  assert.ok(result.reasons.some((reason) => reason.includes('High-risk')))
+  assert.equal(assessEvidence([], rankIntent('What is your policy?')).canDraft, false)
 })

@@ -1,45 +1,51 @@
 # Architecture, Scale, Reliability, and Ownership
 
-## MVP request path
+## Core request path
 
 ```mermaid
 sequenceDiagram
-  participant Agent
+  participant Support as Support agent
   participant UI as React UI
-  participant API as Express API
-  participant Edge as Supabase Edge Function
-  participant DB as Supabase/PostgreSQL
+  participant API as Next.js route handlers
+  participant PyAgent as Python FastAPI agent service
+  participant DB as Supabase PostgreSQL
   participant AI as OpenRouter
-  Agent->>UI: Select brand and conversation
+  Support->>UI: Select brand and conversation
   UI->>API: Load conversations and knowledge
   API->>DB: Filter by stored conversation brand
-  Agent->>UI: Generate reply
-  UI->>Edge: Conversation ID, brand ID, customer message
-  Edge->>DB: Verify conversation and retrieve same-brand policies
-  Edge->>AI: Minimal prompt with retrieved policies only
-  AI-->>Edge: Draft or provider error
-  Edge->>DB: Log request, context, and draft
-  Edge-->>UI: Draft, context, and log ID
-  Agent->>UI: Edit and approve
+  Support->>UI: Generate reply
+  UI->>API: Conversation ID, brand ID, customer message
+  API->>DB: Verify conversation and retrieve same-brand policies
+  API->>PyAgent: Customer text and filtered brand policies
+  PyAgent->>AI: Minimal prompt with retrieved policies only
+  AI-->>PyAgent: Draft or provider error
+  PyAgent-->>API: Draft or safe failure
+  API->>DB: Log request, context, and draft
+  API-->>UI: Draft, context, and log ID
+  Support->>UI: Edit and approve
   UI->>API: Final text and log ID
   API->>DB: Save agent message and update final-response log
 ```
 
-With Supabase configured, the UI calls the deployed Edge Function for generation; it calls the Express API for conversation and knowledge CRUD. The Express API retains a server-side OpenRouter route for local use when configured. In local demo mode, PostgreSQL is replaced with an ignored JSON store and demo authentication is deliberately not secure. Production mode requires Supabase Auth, PostgreSQL, and Edge Function secrets.
+The UI calls Next.js route handlers for conversations, knowledge CRUD, reply generation, and approval. Next.js proxy and server pages validate signed app-session cookies. Route handlers use a PostgreSQL connection pool (`DATABASE_URL`) and app-managed role checks. Supabase provides PostgreSQL storage only; the application does not use Supabase Auth or the browser Data API. For supported requests, Next forwards only the selected-brand retrieval result to a token-protected Python service; Python alone calls OpenRouter.
+
+## Local setup and environment
+
+Copy `.env.example` to `.env.local`, set the Supabase PostgreSQL session-pooler connection string and a random `SESSION_SECRET`. The local testing admin is `admin@local.test` / `FreshersDemo!2026`; run `npm run bootstrap-admin` once after applying the SQL schema. Start Next.js with `npm run dev` and Python with `py -m uvicorn python.agent_service.main:app --reload --port 8000`. Keep `DATABASE_URL`, `SESSION_SECRET`, `AGENT_SERVICE_TOKEN`, and `OPENROUTER_API_KEY` server-only. Change the local demo password before shared or deployed use.
 
 ## Multi-brand isolation
 
-The frontend brand picker is a convenience, not a trust boundary. For generation, the API verifies the conversation exists and compares its database brand ID with the requested brand ID. It then loads knowledge using that brand ID only. The model receives only the filtered entries. The API verifies the user's Supabase token before database access; SQL RLS restricts browser-role access to authenticated users. The service-role key exists only on the server and is used only after token verification.
+The frontend brand picker is a convenience, not a trust boundary. For generation, the API verifies the conversation exists and compares its database brand ID with the requested brand ID. It then loads knowledge using that brand ID only. The model receives only the filtered entries. The API verifies the signed app-session cookie and requires an active agent session before accessing PostgreSQL. Browser roles have no table grants or RLS policies in Supabase's Data API.
 
-For a multi-tenant product, replace authenticated-user-wide RLS with membership tables and policies that assert the current user is authorized for the record's tenant/brand. Apply the same ownership rule to conversations, knowledge, messages, and logs. Never infer access from user-supplied brand IDs alone.
+For a multi-tenant product, add agent-to-brand membership and enforce membership in every server query for conversations, knowledge, messages, and logs. Do not rely on RLS alone while the app connects as the database owner; use a restricted database role and transaction-scoped user context if database-enforced tenant policies are required. Never infer access from user-supplied brand IDs alone.
 
 ## Evolution for 500 brands, 5,000 agents, millions of messages, and multiple channels
 
-Keep the MVP's API stateless and scale its instances behind a load balancer or API gateway. Put the React bundle behind a CDN. Use Supabase/PostgreSQL initially with connection pooling, indexes on tenant/brand and conversation/time columns, and query pagination. Measure database load before adding read replicas or partitioning messages by time/tenant.
+Keep the Next.js API and Python agent service stateless and scale their instances behind a load balancer or API gateway. Put the React bundle behind a CDN. Use Supabase/PostgreSQL with connection pooling, indexes on tenant/brand and conversation/time columns, and query pagination. Measure database load before adding read replicas or partitioning messages by time/tenant.
 
 At larger scale:
 
-- Use explicit tenant and agent-membership authorization with RLS.
+- Use explicit tenant and agent-membership authorization in route handlers, backed by database constraints and appropriately scoped database roles.
 - Introduce cursor pagination and partition large message/log tables when measured query or maintenance costs justify it.
 - Move slower AI and webhook work to a queue with bounded retries, idempotency keys, and a dead-letter path.
 - Use a channel adapter layer to normalize email, chat, and messaging provider events into the same conversation/message model.
@@ -72,15 +78,4 @@ No production or provider usage has been observed for this repository, so there 
 5. Compare a lower-cost model and caching of stable retrieval results against a fixed evaluation set; do not cache generated replies across different customer contexts.
 6. Monitor answer quality and policy violations alongside token/cost changes. Revert cost changes that measurably harm correctness.
 
-The current integration already bounds output size, sends a compact brand-filtered prompt, and applies a 25-second timeout. Token/cost telemetry and rate limits are follow-up production work.
-
-## Ownership and leadership discussion
-
-Use this as an answer structure and replace the prompts with genuine examples from your experience; it is not a claim about past work:
-
-- **Ownership:** State the user problem, the measurable outcome, the boundaries of your responsibility, and how you communicated delivery risks.
-- **Trade-offs:** Explain why this MVP uses keyword retrieval and a human approval gate before adding vector infrastructure or channel integrations.
-- **Reliability:** Describe a failure mode, how it was detected, how the manual path preserves agent work, and what follow-up test prevents regression.
-- **Cost:** Describe the measurements you would gather before changing the model or adding caching, and how you would protect response quality.
-- **Leadership:** Explain how you would align support, product, security, and engineering around policy ownership, rollout criteria, and an escalation path for incorrect suggestions.
-- **Learning:** Clearly separate verified measurements from assumptions and identify what you would validate next.
+The integration bounds output size, sends a compact brand-filtered prompt, applies bounded retries under the Next.js request timeout, records provider/model latency and usage where returned, and applies basic database-backed request limits. Optional configured rates produce estimated token costs; the Insights page also compares deterministic retrieval against fixed cases. Neither estimates are billing records nor the retrieval checks a measure of generated-answer quality.

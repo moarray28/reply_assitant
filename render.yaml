@@ -3,23 +3,33 @@ services:
     name: cx-reply-assistant
     runtime: node
     plan: free
-    buildCommand: npm ci && npm run build
+    buildCommand: npm install && npm run build
     startCommand: npm run start
-    healthCheckPath: /api/health
+    healthCheckPath: /login
     envVars:
       - key: NODE_VERSION
         value: 20.19.0
-      - key: VITE_SUPABASE_URL
+      - key: DATABASE_URL
         sync: false
-      - key: VITE_SUPABASE_ANON_KEY
+      - key: SESSION_SECRET
         sync: false
-      - key: VITE_USE_SUPABASE_FUNCTIONS
-        value: "true"
-      - key: SUPABASE_URL
+      - key: AGENT_SERVICE_URL
         sync: false
-      - key: SUPABASE_ANON_KEY
+      - key: AGENT_SERVICE_TOKEN
         sync: false
-      - key: SUPABASE_SERVICE_ROLE_KEY
+  - type: web
+    name: cx-reply-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r python/requirements.txt
+    startCommand: uvicorn python.agent_service.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: AGENT_SERVICE_TOKEN
+        sync: false
+      - key: OPENROUTER_API_KEY
         sync: false
       - key: OPENROUTER_MODEL
         value: openai/gpt-4o-mini

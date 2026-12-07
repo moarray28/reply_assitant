@@ -1,162 +1,141 @@
 # AI-Powered CX Reply Assistant
 
-A small customer-support workspace for reviewing conversations, retrieving brand-specific policies, drafting replies, and saving an agent-approved response.
+A Next.js customer-support workspace with app-managed agents, Supabase PostgreSQL storage, brand-specific policy retrieval, server-side OpenRouter drafts, and human approval.
 
-## Problem
+## Stack and design
 
-Support agents need fast, consistent answers, but a policy that is correct for one brand may be wrong for another. AI suggestions also need to be reviewable and must not invent policies or send messages without human approval.
-
-## Solution
-
-The app filters knowledge by the conversation's selected brand, retrieves only entries relevant to the latest customer message, and asks a server-side AI provider to draft a reply. Unsupported questions and known out-of-window damage requests receive safe deterministic responses. Agents can edit a draft or write manually, then save the final message to the conversation.
-
-## Features
-
-- Brand-filtered conversations and policy knowledge
-- Keyword/category-based retrieval with tests for brand isolation
-- Supabase Auth and PostgreSQL persistence when configured
-- Persistent local demo store when Supabase is not configured
-- Knowledge-base create, read, update, and delete
-- Server-side OpenRouter integration; provider keys are never sent to the browser
-- Unsupported-question and damaged-report-window guardrails
-- Manual editing, regeneration, approval, and message persistence
-- AI interaction, edits, and final response logging
-- Visible manual fallback when the AI provider is missing or fails
-
-## Architecture
+- **Next.js 16 App Router:** server-rendered protected pages and API route handlers.
+- **Inbox:** server-side conversation search across customer/order/message, status and priority filters, pagination, queue counts, assignment to self, and persistent status/priority changes.
+- **Knowledge lifecycle:** policy change history with actor/reason, CSV export, validated CSV preview/import, and transactional version snapshots for create/update/delete/import.
+- **AI quality:** deterministic intent ranking, evidence sufficiency guardrails, employee-visible policy citations, review-required abstention, agent draft feedback, model/latency/token telemetry, and a live Insights page.
+- **Reliability:** PostgreSQL-backed login and generation limits, request IDs on authenticated API responses, readiness checks, and idempotent transactional approval saves.
+- **Supabase:** PostgreSQL storage only. The app connects with `DATABASE_URL`; it does not use Supabase Auth, Supabase client libraries, Data API, or Edge Functions.
+- **Agent accounts:** stored in the `agents` table. Passwords are bcrypt-hashed; signed HTTP-only cookies hold short-lived app sessions. Administrators create accounts, change roles, activate/deactivate access, and inspect the audit trail from **Team**.
+- **User setup:** the project owner bootstraps the first admin with a one-time local command; Supabase Auth is not involved.
+- **PostgreSQL driver:** Node `pg` connection pool talks directly to the database connection string.
+- **Python AI agent:** FastAPI owns the guarded OpenRouter call. Next.js sends it only the already brand-filtered policies over an internal token-protected endpoint.
+- **Retrieval and intent:** deterministic keyword/category matching plus a ranked intent score, scoped by the conversation's stored brand before AI is called.
+- **Response samples:** employees can request chat, email, or phone-script wording. Every result is an internal sample; employees inspect the cited evidence, edit it, and approve it into the conversation. This app never sends or auto-sends messages.
 
 ```mermaid
 flowchart LR
-  Agent[CX agent] --> Web[React and Vite UI]
-  Web -->|Supabase Auth session token| API[Express API]
-  API -->|validate user token| Auth[Supabase Auth]
-  API --> DB[(Supabase PostgreSQL)]
-  Web -->|Supabase configured| Edge[Supabase Edge Function]
-  Edge -->|validate user token| Auth
-  Edge --> Retrieval[Brand-filtered retrieval]
-  Retrieval --> DB
-  Edge -->|server-side prompt and context| Router[OpenRouter]
-  API -. local API mode .-> Retrieval
-  API --> DB
-  API -->|local demo mode| Store[(Ignored local JSON store)]
+  Agent[Agent] --> Next[Next.js pages and route handlers]
+  Next -->|signed httpOnly session cookie| AppAuth[App-managed login and roles]
+  Next -->|DATABASE_URL over TLS| DB[(Supabase PostgreSQL)]
+  Next --> Retrieval[Brand-scoped policy retrieval and guardrails]
+  Retrieval -->|filtered policies + internal token| Py[Python FastAPI agent]
+  Py -->|server-side prompt and API key| AI[OpenRouter]
+  Py --> Next
+  Next -->|sample, intent rank, citations, review trace| Agent
 ```
 
-See [docs/architecture-and-ownership.md](docs/architecture-and-ownership.md) for scaling, reliability, tenant isolation, AI cost investigation, and an interview-answer framework.
+The request path is: app-managed agent login → signed cookie session → select conversation → Next.js verifies the session and conversation-brand match → load only that brand's policies → apply safe deterministic guardrails or call the Python agent → Python sends a small policy-grounded prompt to OpenRouter → Next.js logs context and draft → agent edits and approves → save final message and log. No response is sent to an external channel.
 
-## Tech Stack
+## Supabase database setup
 
-- Frontend: React, Vite, JavaScript, Tailwind CSS, React Router
-- Auth and database: Supabase Auth and PostgreSQL (optional for local demo)
-- API: Node.js and Express
-- AI: OpenRouter chat completions API (server-side and optional)
-- Tests: Node's built-in test runner
+1. Create a Supabase project. No Supabase Auth users are needed.
+2. Set `DATABASE_URL` in `.env.local` from the project dashboard's **Connect** panel, then run `npm run db:push` to apply `supabase/schema.sql` followed by `supabase/seed.sql`. You can also paste those two files into the Supabase SQL Editor in that order. Re-run `npm run db:push` after schema updates; the DDL and seed are designed to be re-applied safely.
+3. In the project dashboard, open **Connect** and copy the **Session pooler** PostgreSQL connection string. Put it in `DATABASE_URL`. It contains the actual pooler host and user; replace and URL-encode the database password if needed.
+4. Tables have RLS enabled without browser/API policies, and direct grants to `anon`/`authenticated` are revoked. The app uses the PostgreSQL connection directly from the Next server.
 
-## Database Schema
+For IPv4-compatible free projects, Supabase provides a shared pooler. Session mode at port 5432 is suitable for this long-running Node app. Take the host and username from the dashboard’s Connect panel instead of composing them yourself. See [Supabase’s PostgreSQL connection guide](https://supabase.com/docs/guides/database/connecting-to-postgres).
 
-The SQL in `supabase/schema.sql` creates the brands, knowledge entries, customers, conversations, messages, and AI logs tables with foreign keys, constraints, indexes, updated timestamps, and authenticated-user RLS policies. `supabase/seed.sql` inserts GlowCare, PureBottle, their distinct policies, and sample conversations.
+## Create the first administrator and agents
 
-To use Supabase:
+Supabase does not create or manage app users. The project owner bootstraps the first administrator locally. These are the included **local testing credentials**:
 
-1. Create a Supabase project and enable email/password authentication.
-2. In the SQL Editor, run `supabase/schema.sql`, then `supabase/seed.sql`.
-3. Create an agent user in Supabase Authentication.
-4. Copy `.env.example` to `.env` and replace the placeholders with the project URL, anon key, and server-only service-role key.
-5. Install/link the Supabase CLI, deploy the function, and set its OpenRouter secret:
-   ```bash
-   supabase link --project-ref YOUR_PROJECT_REF
-   supabase functions deploy generate-reply
-   supabase secrets set OPENROUTER_API_KEY=YOUR_OPENROUTER_KEY
-   supabase secrets set OPENROUTER_MODEL=openai/gpt-4o-mini
-   ```
-   Set `FRONTEND_ORIGIN` to the deployed UI origin to restrict function CORS, and set `VITE_USE_SUPABASE_FUNCTIONS=true` in the frontend environment only after the function is deployed.
+| User | Password |
+| --- | --- |
+| `admin@local.test` | `FreshersDemo!2026` |
 
-Do not expose or commit the service-role or OpenRouter key. The API verifies the caller's Supabase access token before using its server-side database client.
+They are created in your own database only after the schema is applied and `npm run bootstrap-admin` is run. Change the password before using any shared or deployed environment.
 
-## Retrieval Approach
-
-Retrieval is deterministic keyword/category matching in `src/lib/retrieval.js`. The API loads entries for the verified conversation brand only, checks the category/title against the customer message, and supplies only the resulting entries to the model. No matches produce a safe no-policy response. Tests cover distinct brand policies, unsupported questions, and entries added with new categories.
-
-## AI Approach
-
-The API sends a compact prompt containing the brand name, latest customer message, and retrieved brand context to OpenRouter. Local/API mode uses the Express server and requires `OPENROUTER_API_KEY` there. With Supabase configured, deploy `supabase/functions/generate-reply` and set `VITE_USE_SUPABASE_FUNCTIONS=true` to use the Edge Function; set the OpenRouter key as a Supabase Function secret, not in the frontend or Render bundle. The default model is `openai/gpt-4o-mini`. Calls have a 25-second timeout and reject provider errors or empty output.
-
-If the key is missing or the provider fails, the UI displays the error and keeps a manual response editable. The previous successful draft is preserved on regeneration failure. Do not describe the local demo response as AI-generated when no provider key is configured.
-
-## Guardrails
-
-- API validates that the requested brand matches the conversation's stored brand.
-- Knowledge retrieval is restricted to that brand before prompt construction.
-- Unsupported questions never call the model and receive a safe handoff response.
-- Damaged-product requests whose stated reporting time exceeds the retrieved policy window cannot promise a remedy.
-- The model is instructed to use only retrieved knowledge and not claim actions have already occurred.
-- Agents must approve; messages are never automatically sent externally.
-- OpenRouter and Supabase service-role credentials remain server-side.
-
-## Local Setup
-
-Requirements: Node.js 20.19+ and npm.
-
-```bash
+```powershell
+# Only if .env.local does not exist yet; do not overwrite an existing local config.
+Copy-Item .env.example .env.local
+# Set DATABASE_URL, SESSION_SECRET, INITIAL_ADMIN_EMAIL and INITIAL_ADMIN_PASSWORD in .env.local
 npm install
-npm test
-npm run dev:full
+npm run db:push
+npm run bootstrap-admin
+npm run dev
 ```
 
-Open `http://localhost:5173`. In local demo mode, enter any valid-looking email and any password. Demo records and CRUD changes persist in `.local/store.json` (ignored by Git). The local API runs at `http://localhost:3001`; its health check is `http://localhost:3001/api/health`.
+Open `http://localhost:3000` and sign in with the local testing credentials above. The admin can create accounts, change roles, activate/deactivate access, and inspect an audit trail on the **Team** page. Authenticated APIs re-check active account state from PostgreSQL; deactivated accounts lose API access even if a browser still has a session cookie. The system prevents removing the last active administrator. Changes are committed together with their audit event. Passwords must be at least 12 characters and are stored as bcrypt hashes. After the first admin is created, remove `INITIAL_ADMIN_EMAIL` and `INITIAL_ADMIN_PASSWORD` from `.env.local`; the bootstrap command refuses to create another initial admin when any agent exists.
 
-Without Supabase configuration the app uses its local demo store. Without an OpenRouter key, supported requests use the manual fallback; unsupported and deterministic out-of-policy guardrails still work. To enable actual AI locally, add only `OPENROUTER_API_KEY` and optionally `OPENROUTER_MODEL` to `.env`.
+If login or AI generation fails, open `http://localhost:3000/api/health`. It reports PostgreSQL, Python agent-service reachability, and whether the server-side OpenRouter key is configured; it never returns secret values. For local development, both services must be running in separate terminals. If the agent service is unreachable, start it with `py -m uvicorn python.agent_service.main:app --reload --port 8000`, and make sure `AGENT_SERVICE_URL=http://127.0.0.1:8000` and `AGENT_SERVICE_TOKEN` matches in `.env.local`. If OpenRouter rejects a request, the inbox now displays its bounded provider error detail. If PostgreSQL is unavailable, copy the connection string directly from Supabase **Dashboard → Connect** into `.env.local`, confirm the project is active, then restart Next.js. Do not use the example host from `.env.example` as a real connection string.
 
-## Environment Variables
+Generate a strong `SESSION_SECRET` (32+ characters). Keep it and `DATABASE_URL` out of source control. `DATABASE_URL` grants database access, so it must remain server-only. Rotate the initial admin password out of band by creating a replacement admin account before deactivating or removing the old one; self-service password reset is not included yet.
 
-See `.env.example` for all variable names.
+## Environment variables
 
-| Variable | Where used | Required |
-| --- | --- | --- |
-| `VITE_SUPABASE_URL` | Browser Supabase Auth | Only for Supabase mode |
-| `VITE_SUPABASE_ANON_KEY` | Browser Supabase Auth | Only for Supabase mode |
-| `VITE_USE_SUPABASE_FUNCTIONS` | Routes reply generation to the deployed Supabase Edge Function | Optional |
-| `VITE_API_BASE_URL` | Browser API URL in deployment; local dev uses Vite proxy | Deployment only |
-| `SUPABASE_URL` | Server database and Auth validation | Supabase mode |
-| `SUPABASE_ANON_KEY` | Server-side JWT validation | Supabase mode |
-| `SUPABASE_SERVICE_ROLE_KEY` | Server-only database access | Supabase mode |
-| `OPENROUTER_API_KEY` | Server-side AI calls | AI generation |
-| `OPENROUTER_MODEL` | Server-side model selection | Optional |
-| `PORT` | Express listener | Optional; defaults to 3001 |
+See `.env.example` for a copyable template.
 
-## Deployment
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Supabase PostgreSQL Session pooler connection string, server-only |
+| `SESSION_SECRET` | Signs the app’s HTTP-only login cookie |
+| `INITIAL_ADMIN_EMAIL` | One-time first-admin setup input |
+| `INITIAL_ADMIN_PASSWORD` | One-time first-admin setup input |
+| `AGENT_SERVICE_URL` | Internal URL for the Python FastAPI service |
+| `AGENT_SERVICE_TOKEN` | Shared internal secret configured in Next.js and Python |
+| `OPENROUTER_API_KEY` | Optional Python-service-only AI key; absent means manual fallback |
+| `OPENROUTER_MODEL` | Optional OpenRouter model selection |
+| `OPENROUTER_SITE_URL` | Optional OpenRouter attribution URL |
+| `OPENROUTER_INPUT_COST_PER_MILLION` | Optional input-token rate in USD per million tokens, used only for estimates |
+| `OPENROUTER_OUTPUT_COST_PER_MILLION` | Optional output-token rate in USD per million tokens, used only for estimates |
 
-This workspace is not currently deployed. Deployment needs the owner's Supabase/OpenRouter credentials and hosting account; no live URL is claimed.
+## Local development and deployment
 
-`render.yaml` provides a single-service Render Blueprint: it builds the Vite bundle and serves the UI and API from the same Node 20 service. First deploy the Supabase schema/seed and Edge Function; then create a Render Blueprint for this repository and supply the Supabase URL, anon key, and server-only service-role key. The Blueprint builds with `VITE_USE_SUPABASE_FUNCTIONS=true`, so reply generation calls the deployed Edge Function. Store `OPENROUTER_API_KEY` as a Supabase Function secret, not in Render. The API health route is `/api/health`. Create an agent user in Supabase Auth before logging in. Do not enable local demo mode for a public deployment because it has no real authentication and its JSON store is not suitable for persistent hosting.
+Requirements: Node.js 20.19+ and npm for the Next.js app, plus Python 3.10+ and pip for the separate FastAPI agent service.
 
-Alternatively, deploy `dist` to a static Vite host and the API to a Node 20 host. Set `VITE_API_BASE_URL=https://<your-api-host>/api` at frontend build time and configure the API CORS policy for the deployed frontend origin. Both services must use HTTPS.
+```powershell
+npm install
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r python/requirements.txt
+```
 
-After deploying, test login, brand switching, knowledge CRUD, generation, edits, approval, logs, unsupported requests, and provider failure from a clean browser.
+Configure `.env.local` with `DATABASE_URL`, `SESSION_SECRET`, `AGENT_SERVICE_URL`, and a matching random `AGENT_SERVICE_TOKEN`. Put the OpenRouter key in that file for local use; the Python service reads it but never returns it to Next.js or the browser. Apply schema and seed SQL, then bootstrap the admin. Start the services in two terminals:
+
+```powershell
+# Terminal 1
+npm run dev
+
+# Terminal 2, with the Python virtual environment active
+py -m uvicorn python.agent_service.main:app --reload --port 8000
+```
+
+If OpenRouter is missing or either service fails, the reply remains manually editable.
+
+`render.yaml` describes a Node-hosted Next.js app and a separate Python agent service. Set `DATABASE_URL` and `SESSION_SECRET` on Next.js; set `AGENT_SERVICE_TOKEN`, `OPENROUTER_API_KEY`, and `OPENROUTER_MODEL` on Python; set the matching agent URL/token on Next.js. Bootstrap the first admin from a secure machine using the production database connection string, then remove bootstrap credentials. Do not deploy as a static export. If the two services are deployed separately, configure the Next service with the Python service's URL and keep the internal token identical on both sides.
+
+## Security and limitations
+
+- Database credentials and the AI provider key never enter client components.
+- Login sessions expire after 12 hours and use `HttpOnly`, `SameSite=Lax`, and `Secure` cookies in production.
+- Login and generation have database-backed fixed-window limits. Before broad public exposure, assess shared-IP abuse, proxy behavior, and whether a managed rate-limit service is needed for multiple app instances.
+- The initial roles are `admin` and `agent`. Admin-only routes protect agent management.
+- The database currently represents one workspace; brand-based retrieval isolation is enforced by server queries and conversation-brand validation.
+- Retrieval is intentionally simple; assess it with the included deterministic cases before considering embeddings.
+- The app never sends or auto-sends customer messages. “Approve & Save Draft” stores an employee-approved response in the conversation for the employee to use outside the app. There is no channel integration, delivery tracking, or automated escalation path.
+- Intent ranking is a transparent deterministic baseline over configured phrases, not a calibrated probability. Its confidence score is a routing heuristic and should be evaluated against labeled cases before operational thresholds are treated as reliable.
+- Citations currently identify the brand, knowledge category/title, and policy update date. They point to stored policy entries, not page-level locations in an uploaded source document.
+- There is no Supabase Auth or Supabase Data API dependency in the application runtime.
+
+## System design at a glance
+
+The browser talks only to Next.js. Next.js validates the signed app session and active agent against PostgreSQL, checks the selected conversation and brand, and serves paginated inbox results from server-side search/status/priority filters. Agents can assign a conversation to themselves and update its support status and priority; assignment changes are recorded. For an AI sample, Next.js ranks intent, retrieves matching brand policies, and checks for missing evidence, weak intent signals, and potentially conflicting entries. If the checks fail, it shows an employee review-required message and the available evidence without calling the model. Otherwise, Next.js sends the customer message and filtered policies to the token-protected FastAPI agent service, which prepares the requested chat, email, or phone-script sample using OpenRouter. The employee sees the sample, intent ranking, citations, and review reason, then may edit and save it to the conversation. This application never delivers messages to customers.
+
+Supabase is the managed PostgreSQL host only. The Next.js server uses `pg` and `DATABASE_URL`; browser code never connects to Supabase. The Python service does not connect to the database. Application agents are bcrypt-hashed records in the `agents` table, and Supabase Auth is not part of login.
+
+Current boundaries: retrieval and intent ranking use deterministic phrases, there is one workspace with multiple brands, and approval means save a response sample in the app for external use by an employee. There is no auto-send mode, channel integration, delivery tracking, or automated escalation. Agents can self-assign; administrators can assign to any active agent. Inbox rows show time to the first saved agent reply. Insights report draft volume, feedback, token totals, provider errors, latency, optional estimated model cost, and deterministic retrieval results against the fixed cases. Cost estimates require optional provider rates and token usage; they are not billing amounts. These metrics do not measure customer satisfaction or resolution. Managed multi-instance rate limits remain future work.
+
+## Remaining project work
+
+The product includes policy restore and retrieval-impact preview, fixed-case retrieval reporting, optional estimated cost attribution, bounded provider retries, inbox first-response timing, and administrator assignment. The remaining deployment-specific work is to apply the current SQL to your Supabase project, configure production secrets and model rates, bootstrap the production administrator, deploy both services, and complete a live database-backed workflow review. Those steps require access to your Supabase and hosting accounts. External customer messaging, workspace tenancy, managed distributed rate limits, and password reset are future product capabilities.
 
 ## Evaluation
 
-Run deterministic tests with:
+`evaluation/test_cases.json` contains fixed cases. The Insights page evaluates database-backed policy retrieval against the category expectations and forbidden terms; it does not call an LLM or claim generated-answer quality. `npm test` runs the unit checks; the UI, database, and provider flows need configured credentials.
 
-```bash
-npm test
-```
-
-The required scenarios are in `evaluation/test_cases.json`. Automated retrieval/guardrail tests are in `evaluation/retrieval.test.js`; UI, real Supabase, OpenRouter, and deployed-host checks must be completed with credentials and a browser before claiming those cases pass.
-
-## Known Limitations
-
-- No Supabase project or hosting provider is provisioned by this source tree; local demo mode is the default.
-- Real OpenRouter generation requires a valid server-side key and has not been exercised without that credential.
-- The conversation list is sample data; external messaging channels are not integrated.
-- Keyword retrieval is intentionally simple. Category/title matching should be evaluated as policy content grows.
-- RLS is authenticated-user-wide for this single-workspace assignment, not per-agent or per-tenant authorization.
-- The Express API uses a server-only Supabase service role after verifying the user token; it does not expose the service key to the browser.
-
-## Future Improvements
-
-- Deploy and verify against a real Supabase project and OpenRouter account.
-- Add request-level authorization by agent role and tenant/brand membership.
-- Improve query normalization and measure retrieval precision/recall with the evaluation set.
-- Add idempotency and a transaction/RPC for atomically saving final messages and updating AI logs.
-- Add rate limiting, structured telemetry, token/cost tracking, and provider fallback configuration.
-- Consider hybrid full-text/semantic retrieval only after measured keyword retrieval gaps.
+See [system_design.md](system_design.md) for the architecture and data-flow diagrams, and [docs/architecture-and-ownership.md](docs/architecture-and-ownership.md) for scaling and reliability discussion.

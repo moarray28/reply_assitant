@@ -30,14 +30,14 @@ INSERT INTO customers (id, name, email) VALUES
   ('88888888-8888-4888-8888-888888888888', 'Nina Patel', 'nina.patel@example.com')
 ON CONFLICT (id) DO NOTHING;
 
-INSERT INTO conversations (id, brand_id, customer_id, order_id, order_status, created_at) VALUES
-  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '11111111-1111-4111-8111-111111111111', '33333333-3333-4333-8333-333333333333', 'GC-1001', 'Delivered', NOW()),
-  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', '22222222-2222-4222-8222-222222222222', '44444444-4444-4444-8444-444444444444', 'PB-2205', 'In Transit', NOW()),
-  ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', '11111111-1111-4111-8111-111111111111', '55555555-5555-4555-8555-555555555555', 'GC-1002', 'Delivered', NOW()),
-  ('dddddddd-dddd-4ddd-8ddd-dddddddddddd', '22222222-2222-4222-8222-222222222222', '66666666-6666-4666-8666-666666666666', 'PB-2206', 'Processing', NOW()),
-  ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee', '11111111-1111-4111-8111-111111111111', '77777777-7777-4777-8777-777777777777', 'GC-1003', 'Shipped', NOW()),
-  ('ffffffff-ffff-4fff-8fff-ffffffffffff', '22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333', 'PB-2207', 'Delivered', NOW()),
-  ('abababab-abab-4bab-8bab-abababababab', '22222222-2222-4222-8222-222222222222', '88888888-8888-4888-8888-888888888888', 'PB-2208', 'Delivered', NOW())
+INSERT INTO conversations (id, brand_id, customer_id, order_id, order_status, support_status, priority, created_at) VALUES
+  ('aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa', '11111111-1111-4111-8111-111111111111', '33333333-3333-4333-8333-333333333333', 'GC-1001', 'Delivered', 'open', 'urgent', NOW()),
+  ('bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb', '22222222-2222-4222-8222-222222222222', '44444444-4444-4444-8444-444444444444', 'PB-2205', 'In Transit', 'pending', 'high', NOW()),
+  ('cccccccc-cccc-4ccc-8ccc-cccccccccccc', '11111111-1111-4111-8111-111111111111', '55555555-5555-4555-8555-555555555555', 'GC-1002', 'Delivered', 'open', 'normal', NOW()),
+  ('dddddddd-dddd-4ddd-8ddd-dddddddddddd', '22222222-2222-4222-8222-222222222222', '66666666-6666-4666-8666-666666666666', 'PB-2206', 'Processing', 'open', 'normal', NOW()),
+  ('eeeeeeee-eeee-4eee-8eee-eeeeeeeeeeee', '11111111-1111-4111-8111-111111111111', '77777777-7777-4777-8777-777777777777', 'GC-1003', 'Shipped', 'resolved', 'normal', NOW()),
+  ('ffffffff-ffff-4fff-8fff-ffffffffffff', '22222222-2222-4222-8222-222222222222', '33333333-3333-4333-8333-333333333333', 'PB-2207', 'Delivered', 'pending', 'normal', NOW()),
+  ('abababab-abab-4bab-8bab-abababababab', '22222222-2222-4222-8222-222222222222', '88888888-8888-4888-8888-888888888888', 'PB-2208', 'Delivered', 'open', 'high', NOW())
 ON CONFLICT (id) DO NOTHING;
 
 INSERT INTO messages (id, conversation_id, sender, content, created_at) VALUES

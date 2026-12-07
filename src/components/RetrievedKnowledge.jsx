@@ -1,19 +1,22 @@
-export default function RetrievedKnowledge({ items }) {
+export default function RetrievedKnowledge({ items, metadata }) {
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <h3 className="mb-3 text-lg font-semibold text-slate-800">Retrieved Knowledge</h3>
+    <section className="panel" style={{ padding: 17, marginTop: 15 }}>
+      <div style={{ marginBottom: 12 }}><h3 className="panel-title">Evidence shown to employee</h3><p className="panel-kicker">Inspect the exact policy passages behind the sample. This app does not deliver messages.</p></div>
+      {metadata?.intent?.ranking?.length > 0 && <p className="panel-kicker">Intent ranking: {metadata.intent.ranking.map((item) => `${item.intent} (${item.score})`).join(' · ')}</p>}
       {items.length === 0 ? (
-        <p className="text-sm text-slate-500">No relevant policy found for this conversation.</p>
+        <p className="muted" style={{ fontSize: 11 }}>No relevant policy found for this conversation.</p>
       ) : (
-        <ul className="space-y-3">
+        <ul style={{ display: 'grid', gap: 9, padding: 0, margin: 0, listStyle: 'none' }}>
           {items.map((item) => (
-            <li key={item.id} className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-              <p className="text-sm font-semibold text-slate-700">{item.category}</p>
-              <p className="mt-1 text-sm text-slate-600">{item.content}</p>
+            <li key={item.id} className="knowledge-card" style={{ marginTop: 0 }}>
+              <p className="eyebrow">{item.category}</p>
+              <p className="knowledge-card-title" style={{ marginTop: 0 }}>{item.title}</p>
+              <p className="knowledge-card-body">{item.content}</p>
+              <p className="panel-kicker">Source: {item.citation || `${item.category} › ${item.title}`}</p>
             </li>
           ))}
         </ul>
       )}
-    </div>
+    </section>
   )
 }

@@ -1,22 +1,16 @@
 export default function MessageList({ messages }) {
   return (
-    <div className="space-y-4 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-      <h2 className="text-lg font-semibold text-slate-800">Conversation</h2>
-      {messages.map((message) => (
-        <div
-          key={message.id}
-          className={`max-w-3xl rounded-xl px-4 py-3 ${
-            message.sender === 'customer'
-              ? 'ml-auto bg-slate-100 text-slate-800'
-              : 'bg-blue-50 text-slate-800'
-          }`}
-        >
-          <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            {message.sender}
+    <section className="message-panel panel">
+      <div className="reply-header"><div><h2 className="panel-title">Conversation thread</h2><p className="panel-kicker">Customer messages and employee-saved response samples</p></div><span className="pill">{messages.length} messages</span></div>
+      <div className="message-stack">
+        {messages.map((message) => {
+          const isAgent = message.sender !== 'customer'
+          return <div key={message.id} className={`message-row ${isAgent ? 'message-row-agent' : ''}`}>
+            <span className={`message-avatar ${isAgent ? 'message-avatar-agent' : ''}`}>{isAgent ? 'A' : 'C'}</span>
+            <div className="message-bubble"><div className="message-sender">{message.sender}</div><p style={{ margin: 0 }}>{message.content}</p></div>
           </div>
-          <p className="text-sm leading-6">{message.content}</p>
-        </div>
-      ))}
-    </div>
+        })}
+      </div>
+    </section>
   )
 }
