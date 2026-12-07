@@ -4,7 +4,9 @@ import { HttpError, readJson, requiredString, withAuth } from '../_lib/http'
 import { consumeRateLimit } from '@/lib/rate-limit'
 
 export const dynamic = 'force-dynamic'
-export const maxDuration = 30
+// Keep this route inside common serverless execution budgets. The Python service
+// has a shorter upstream deadline and returns a useful error before this fires.
+export const maxDuration = 60
 
 async function generateWithAgentService(brand, customerMessage, retrievedContext, outputFormat) {
   const serviceUrl = process.env.AGENT_SERVICE_URL
@@ -15,7 +17,7 @@ async function generateWithAgentService(brand, customerMessage, retrievedContext
   try {
     const response = await fetch(new URL('/generate', serviceUrl), {
       method: 'POST',
-      signal: AbortSignal.timeout(28000),
+      signal: AbortSignal.timeout(48000),
       headers: {
         'X-Internal-Token': serviceToken,
         'Content-Type': 'application/json',
@@ -43,7 +45,10 @@ async function generateWithAgentService(brand, customerMessage, retrievedContext
   } catch (error) {
     if (error instanceof HttpError) throw error
     if (error.name === 'TimeoutError' || error.name === 'AbortError') throw new HttpError(504, 'AI service timed out. Please draft the response manually.')
-    throw new HttpError(503, 'AI agent service is unavailable. Please draft the response manually.')
+    const cause = error.cause?.code
+    if (cause === 'ECONNREFUSED') throw new HttpError(503, 'Python AI service refused the connection. Start the agent service and check AGENT_SERVICE_URL.')
+    if (cause === 'ENOTFOUND') throw new HttpError(503, 'Python AI service host was not found. Check AGENT_SERVICE_URL.')
+    throw new HttpError(503, 'Python AI service is unreachable. Check that it is running and AGENT_SERVICE_URL points to it.')
   }
 }
 
@@ -98,16 +103,29 @@ export async function POST(request) {
           telemetry = { ...telemetry, ...generated }
         } catch (error) {
           telemetry = { ...telemetry, latencyMs: Date.now() - startedAt, providerError: error.message.slice(0, 500) }
-          const { rows } = await database.query(`
-            INSERT INTO ai_logs (conversation_id, customer_message, retrieved_context, ai_response, model, latency_ms, provider_error, decision_trace, output_format)
-            VALUES ($1, $2, $3, NULL, $4, $5, $6, $7, $8) RETURNING id`,
-          [conversationId, customerMessage, contextText, process.env.OPENROUTER_MODEL || null, telemetry.latencyMs, telemetry.providerError, JSON.stringify({ intent, evidence, citations: retrievedContext.map(({ id, citation, sourceVersion }) => ({ id, citation, sourceVersion })) }), outputFormat])
-          const log = rows[0]
+          let logId = null
+          try {
+            const { rows } = await database.query(`
+              INSERT INTO ai_logs (conversation_id, customer_message, retrieved_context, ai_response, model, latency_ms, provider_error, decision_trace, output_format)
+              VALUES ($1, $2, $3, NULL, $4, $5, $6, $7, $8) RETURNING id`, [
+              conversationId,
+              customerMessage,
+              contextText,
+              process.env.OPENROUTER_MODEL || null,
+              telemetry.latencyMs,
+              telemetry.providerError,
+              JSON.stringify({ intent, evidence, citations: retrievedContext.map(({ id, citation, sourceVersion }) => ({ id, citation, sourceVersion })) }),
+              outputFormat,
+            ])
+            logId = rows[0]?.id || null
+          } catch (logError) {
+            console.error({ event: 'ai_failure_log_write_failed', code: logError.code || 'DB_ERROR' })
+          }
           return NextResponse.json({
             error: error.message,
             retrievedContext,
-            logId: log.id,
-            metadata: { brand: brand.name, conversationId, matchedCategories: retrievedContext.map((entry) => entry.category) },
+            logId,
+            metadata: { brand: brand.name, conversationId, intent, evidence, outputFormat, matchedCategories: retrievedContext.map((entry) => entry.category), citations: retrievedContext.map(({ id, citation, sourceVersion }) => ({ id, citation, sourceVersion })), model: process.env.OPENROUTER_MODEL || null, providerError: telemetry.providerError },
           }, { status: error instanceof HttpError ? error.status : 503 })
         }
       }

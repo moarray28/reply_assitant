@@ -15,6 +15,7 @@ The application uses Next.js for the web experience, server-side APIs, and acces
 - Ranked intent signals and an explicit heuristic confidence score, displayed with the matching policies so an employee can spot ambiguous cases.
 - Employee-visible policy evidence with brand/category/title/update-date citations. Missing evidence, weak intent confidence, selected high-risk signals, or multiple matching entries in one category block model drafting and ask the employee to review.
 - Chat, email, and phone-script samples. Human review and editing are required before saving a sample to the conversation. The application never sends or auto-sends messages and has no channel delivery tracking or automated escalation path.
+- Approval stores the reviewing employee ID and timestamp with the AI interaction, keeps the final approved text, and records the edited version separately when it differs from the generated sample.
 - AI interaction logs, provider errors, token and latency telemetry, agent feedback, optional cost estimates, and fixed-case retrieval reporting.
 - PostgreSQL-backed rate limits, request IDs, readiness diagnostics, bounded provider retries, and idempotent approval writes.
 - Responsive teal, stone, and charcoal interface with a locally bundled support-network wallpaper.

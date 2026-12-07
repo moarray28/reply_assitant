@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server'
 import { HttpError, readJson, requiredString, withAuth } from '../../../_lib/http'
 
 export async function POST(request, { params }) {
-  return withAuth(async ({ database }) => {
+  return withAuth(async ({ database, user }) => {
     const { id } = await params
     const body = await readJson(request)
     const content = requiredString(body.content, 'Final response')
@@ -26,9 +26,15 @@ export async function POST(request, { params }) {
       if (!rows[0]) throw new HttpError(409, 'This approval key belongs to another conversation.')
       if (body.aiLogId) {
         const { rowCount } = await client.query(`UPDATE ai_logs
-          SET agent_edited_response = $1, final_response = $2
+          SET agent_edited_response = $1,
+              final_response = $2,
+              approved_by_agent_id = $5,
+              approved_at = NOW(),
+              decision_trace = COALESCE(decision_trace, '{}'::jsonb) || jsonb_build_object(
+                'humanReview', jsonb_build_object('status', 'approved_and_saved', 'agentId', $5, 'approvedAt', NOW())
+              )
           WHERE id = $3 AND conversation_id = $4`,
-        [content === body.originalAiResponse ? null : content, content, body.aiLogId, id])
+        [content === body.originalAiResponse ? null : content, content, body.aiLogId, id, user.id])
         if (!rowCount) throw new HttpError(404, 'The linked AI draft was not found for this conversation.')
       }
       await client.query('COMMIT')

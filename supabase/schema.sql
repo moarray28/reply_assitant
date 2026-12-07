@@ -73,6 +73,8 @@ CREATE TABLE IF NOT EXISTS ai_logs (
   estimated_cost_usd NUMERIC(16, 8),
   decision_trace JSONB,
   output_format TEXT NOT NULL DEFAULT 'chat' CHECK (output_format IN ('chat', 'email', 'phone_script')),
+  approved_by_agent_id UUID,
+  approved_at TIMESTAMPTZ,
   agent_feedback TEXT CHECK (agent_feedback IN ('accepted', 'edited', 'rejected')),
   feedback_note TEXT,
   feedback_agent_id UUID,
@@ -89,6 +91,8 @@ ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS provider_error TEXT;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS estimated_cost_usd NUMERIC(16, 8);
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS decision_trace JSONB;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS output_format TEXT NOT NULL DEFAULT 'chat';
+ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS approved_by_agent_id UUID;
+ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS approved_at TIMESTAMPTZ;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS agent_feedback TEXT;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS feedback_note TEXT;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS feedback_agent_id UUID;
@@ -130,6 +134,11 @@ BEGIN
     ALTER TABLE ai_logs
       ADD CONSTRAINT ai_logs_feedback_agent_fk
       FOREIGN KEY (feedback_agent_id) REFERENCES agents(id) ON DELETE SET NULL;
+  END IF;
+  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'ai_logs_approved_by_agent_fk') THEN
+    ALTER TABLE ai_logs
+      ADD CONSTRAINT ai_logs_approved_by_agent_fk
+      FOREIGN KEY (approved_by_agent_id) REFERENCES agents(id) ON DELETE SET NULL;
   END IF;
 END;
 $$;

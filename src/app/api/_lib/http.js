@@ -28,7 +28,11 @@ export async function withAuth(handler) {
   } catch (error) {
     const status = error instanceof HttpError ? error.status : 500
     const message = error instanceof HttpError ? error.message : 'The request could not be completed. Please try again.'
-    if (status === 500) console.error({ requestId, errorCode: error.code || 'INTERNAL_ERROR' })
+    if (status === 500) console.error({
+      requestId,
+      errorCode: error.code || 'INTERNAL_ERROR',
+      errorMessage: typeof error.message === 'string' ? error.message.slice(0, 300) : 'Unknown error',
+    })
     return NextResponse.json({ error: message, requestId, ...(error.details || {}) }, { status, headers: { 'X-Request-ID': requestId } })
   }
 }

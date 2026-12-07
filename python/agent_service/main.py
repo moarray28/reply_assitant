@@ -2,6 +2,7 @@ import hmac
 import os
 import time
 import asyncio
+from pathlib import Path
 from decimal import Decimal, InvalidOperation
 from typing import Annotated
 
@@ -10,7 +11,7 @@ from fastapi import FastAPI, Header, HTTPException
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 
-load_dotenv('.env.local')
+load_dotenv(Path(__file__).resolve().parents[2] / '.env.local')
 
 app = FastAPI(title="CX Reply Agent", version="1.0.0")
 
@@ -94,7 +95,10 @@ async def generate_reply(
     started_at = time.perf_counter()
     response = None
     try:
-        async with httpx.AsyncClient(timeout=11.0) as client:
+        # Bound each attempt and the total route duration while allowing slower
+        # OpenRouter/model responses. The outer Next.js request deadline is 48s.
+        timeout = httpx.Timeout(connect=5.0, read=20.0, write=5.0, pool=5.0)
+        async with httpx.AsyncClient(timeout=timeout) as client:
             for attempt in range(2):
                 try:
                     response = await client.post(
@@ -104,13 +108,15 @@ async def generate_reply(
                     )
                 except httpx.TimeoutException as error:
                     if attempt == 1:
-                        raise HTTPException(status_code=504, detail="AI service timed out. Please draft the response manually.") from error
+                        raise HTTPException(status_code=504, detail="OpenRouter timed out. Please draft the response manually.") from error
+                    response = None
                 except httpx.HTTPError as error:
                     if attempt == 1:
-                        raise HTTPException(status_code=503, detail="AI service is unavailable. Please draft the response manually.") from error
+                        raise HTTPException(status_code=503, detail="Could not connect to OpenRouter. Please draft the response manually.") from error
+                    response = None
                 if response is not None and (response.status_code < 500 and response.status_code != 429 or attempt == 1):
                     break
-                await asyncio.sleep(0.5)
+                await asyncio.sleep(0.25)
     except HTTPException:
         raise
 
