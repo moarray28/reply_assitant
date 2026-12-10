@@ -14,7 +14,7 @@ flowchart LR
   UI[Next.js App Router UI]
   API[Next.js API route handlers]
   Auth[Signed app session and role checks]
-  Retrieval[Brand-scoped deterministic retrieval]
+  Retrieval[Brand-scoped keyword and optional pgvector retrieval]
   DB[(Supabase PostgreSQL)]
   Py[Python FastAPI agent service]
   AI[OpenRouter]
@@ -25,10 +25,11 @@ flowchart LR
   Auth --> DB
   API --> DB
   API --> Retrieval
-  Retrieval -->|Filtered policies| API
+  Retrieval -->|Filtered policies with stable IDs and fusion ranks| API
   API -->|Internal token, message, policies| Py
-  Py -->|API key stays server-side| AI
+  Py -->|Chat or embedding API key stays server-side| AI
   AI --> Py
+  Py -->|Schema-validated response and cited policy IDs| API
   Py --> API
   API --> UI
   UI -->|Edited and approved response| API
@@ -42,13 +43,13 @@ flowchart LR
 | `src/app/` | Next.js routes and pages for inbox, knowledge, team management, AI insights, login, and API endpoints. |
 | `src/components/` | Conversation, message, knowledge, and reply UI components. |
 | `src/pages/ConversationPage.jsx` | Client-side inbox state, filtering, reply generation, editing, and approval interactions. |
-| `src/pages/InsightsPage.jsx` | Draft volume, feedback, provider error, latency, and token reporting. |
+| `src/pages/InsightsPage.jsx` | Approval/edit rates, p50/p95 latency, cost estimates, retrieval strategy, and labeled baseline evaluation. |
 | `src/lib/auth.js`, `src/proxy.js` | Signed HTTP-only session cookie creation/validation and protected page routing. API handlers additionally validate the active agent in PostgreSQL. |
 | `src/lib/db.js` | Server-side PostgreSQL connection pool using `DATABASE_URL`. |
-| `src/lib/retrieval.js` | Deterministic keyword/category matching and policy-specific guardrails. |
+| `src/lib/retrieval.js` | Deterministic keyword matching, reciprocal-rank fusion, intent/risk checks, and policy-specific guardrails. |
 | `src/lib/rate-limit.js` | Hashed PostgreSQL fixed-window limits for login and generation. |
 | `src/app/api/` | Authenticated API operations for inbox, messages, brands, knowledge, agents, and reply generation. |
-| `python/agent_service/main.py` | Token-protected FastAPI endpoint that constructs a constrained prompt and calls OpenRouter. |
+| `python/agent_service/main.py` | Token-protected FastAPI endpoints for constrained OpenRouter chat and batched embeddings; generated JSON and citations are validated before return. |
 | `supabase/schema.sql`, `supabase/seed.sql` | PostgreSQL schema, indexes, access controls, and starter workspace data. |
 
 Supabase is used as a managed PostgreSQL host. Application queries use Node's `pg` driver with `DATABASE_URL`; the browser does not connect directly to PostgreSQL or use Supabase Auth/Data API.
@@ -218,14 +219,14 @@ The diagram omits timestamps and some non-key columns for readability. The autho
 
 ## Current boundaries and follow-up
 
-The database currently represents one workspace with multiple brands; it does not implement per-agent brand membership or full multi-tenant isolation. Retrieval uses deterministic keyword/category matching rather than embeddings. Basic fixed-window limits use PostgreSQL and are appropriate for the current small deployment; a managed limiter is preferable if the app runs many instances or must withstand distributed attacks. External channel integrations, managed distributed rate limits, and resolution/satisfaction measurement are not implemented. The inbox reports time to the first saved agent reply. Optional model rates enable estimated cost attribution, and a fixed-case retrieval summary is visible in Insights; neither validates production customer outcomes or end-to-end LLM quality.
+The database currently represents one workspace with multiple brands; it does not implement per-agent brand membership or full multi-tenant isolation. Keyword retrieval is always available; pgvector and reciprocal-rank-fusion hybrid retrieval require current policy vectors, indexed using `npm run embeddings:index`. The 120 fictional cases measure exact category retrieval and heuristic abstention only. Generated-answer groundedness still needs human adjudication, and live pgvector comparisons require a connected database/provider run. Basic fixed-window limits use PostgreSQL and are appropriate for the current small deployment; a managed limiter is preferable if the app runs many instances or must withstand distributed attacks. External channel integrations, managed distributed rate limits, and resolution/satisfaction measurement are not implemented.
 
-Knowledge changes are captured in `knowledge_entry_versions` with content snapshots, actor, action, and reason. CSV import validates a preview before writing rows in one transaction; export is brand-scoped. AI interaction logs retain provider/model, latency, token usage when supplied, provider errors, and agent feedback. The Insights page summarizes these records; it does not claim customer outcomes.
+Knowledge changes are captured in `knowledge_entry_versions` with content snapshots, actor, action, and reason. CSV import validates a preview before writing rows in one transaction; export is brand-scoped. Policy embeddings are stored separately with a content hash so vectors from stale policy versions are excluded. AI interaction logs retain provider/model, latency, token usage when supplied, retrieval method, output citations, provider errors, employee feedback, and reviewer identity/time. The Insights page summarizes these records; it does not claim customer outcomes.
 
 Login and reply-generation requests consume hashed fixed-window buckets in `rate_limit_buckets`. Authenticated API responses include an `X-Request-ID`. Approval saves use a client-generated UUID under a unique database constraint and are committed with the associated AI log update in one transaction.
 
 ## Running and validating
 
-Apply `supabase/schema.sql` and `supabase/seed.sql`, configure the server-only values described in `.env.example`, and bootstrap the first admin with `npm run bootstrap-admin`. Start the web app with `npm run dev`. The separate Python service can be started with `py -m uvicorn python.agent_service.main:app --reload --port 8000`.
+Apply `supabase/schema.sql` and `supabase/seed.sql`, configure the server-only values described in `.env.example`, and bootstrap the first admin with `npm run bootstrap-admin`. Start the web app with `npm run dev` and the separate Python service with `npm run python`.
 
-The Insights page shows deterministic retrieval results for the fixed evaluation cases from the current database policies. It does not invoke OpenRouter. Cost estimates require both optional per-million token rates on the Python service and token usage from the provider. The current automated retrieval checks run with `npm test`; the production Next.js build runs with `npm run build`.
+The Insights page shows deterministic retrieval and abstention results for the fixed 120-case evaluation set against current database policies. It does not invoke OpenRouter for answer grading. `npm run eval:retrieval` uses live policy vectors and provider embeddings to compare keyword, pgvector, and hybrid retrieval. Answer groundedness and exact expected citations require reviewed output annotations. Cost estimates require both optional per-million token rates on the Python service and token usage from the provider. Automated checks include `npm test` and Python output validation tests; the production Next.js build runs with `npm run build`.

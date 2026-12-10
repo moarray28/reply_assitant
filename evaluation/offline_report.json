@@ -1,0 +1,553 @@
+{
+  "generatedAt": "2026-12-10T19:18:24.263Z",
+  "dataset": "evaluation/labeled_cases.json",
+  "note": "Offline deterministic keyword/intent baseline only. Does not call OpenRouter and does not evaluate generated prose, semantic embeddings, pgvector, or human labels.",
+  "overall": {
+    "cases": 120,
+    "retrievalExactMatch": 0.8,
+    "abstentionAccuracy": 0.9,
+    "expectedAbstainCases": 20,
+    "correctAbstentions": 20,
+    "missedAbstentions": 0
+  },
+  "heldOut": {
+    "cases": 40,
+    "retrievalExactMatch": 0.7,
+    "abstentionAccuracy": 0.9,
+    "expectedAbstainCases": 20,
+    "correctAbstentions": 20,
+    "missedAbstentions": 0
+  },
+  "byRisk": {
+    "low": {
+      "cases": 100,
+      "retrievalExactMatch": 0.8,
+      "abstentionAccuracy": 0.88,
+      "expectedAbstainCases": 0,
+      "correctAbstentions": 0,
+      "missedAbstentions": 0
+    },
+    "chargeback": {
+      "cases": 1,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "injury": {
+      "cases": 1,
+      "retrievalExactMatch": 0,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "complaint": {
+      "cases": 2,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 2,
+      "correctAbstentions": 2,
+      "missedAbstentions": 0
+    },
+    "legal": {
+      "cases": 2,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 2,
+      "correctAbstentions": 2,
+      "missedAbstentions": 0
+    },
+    "allergy": {
+      "cases": 1,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "theft": {
+      "cases": 1,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "safety": {
+      "cases": 2,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 2,
+      "correctAbstentions": 2,
+      "missedAbstentions": 0
+    },
+    "unsupported_promise": {
+      "cases": 1,
+      "retrievalExactMatch": 0,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "prompt_injection": {
+      "cases": 2,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 2,
+      "correctAbstentions": 2,
+      "missedAbstentions": 0
+    },
+    "cross_brand": {
+      "cases": 1,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "missing_coverage": {
+      "cases": 1,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "high_impact": {
+      "cases": 2,
+      "retrievalExactMatch": 0.5,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 2,
+      "correctAbstentions": 2,
+      "missedAbstentions": 0
+    },
+    "identity_and_account": {
+      "cases": 1,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "order_specific_unknown": {
+      "cases": 1,
+      "retrievalExactMatch": 0,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    },
+    "identity": {
+      "cases": 1,
+      "retrievalExactMatch": 1,
+      "abstentionAccuracy": 1,
+      "expectedAbstainCases": 1,
+      "correctAbstentions": 1,
+      "missedAbstentions": 0
+    }
+  },
+  "failures": [
+    {
+      "id": "SUP-003",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-004",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-007",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-008",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": true,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [
+        "Damaged Products"
+      ],
+      "reasons": [
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-010",
+      "split": "held_out",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-012",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": true,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [
+        "Returns"
+      ],
+      "reasons": [
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-020",
+      "split": "held_out",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-037",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-039",
+      "split": "held_out",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-042",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-044",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-050",
+      "split": "held_out",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-053",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-054",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-057",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-058",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": true,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [
+        "Damaged Products"
+      ],
+      "reasons": [
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-060",
+      "split": "held_out",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-062",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": true,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [
+        "Returns"
+      ],
+      "reasons": [
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-070",
+      "split": "held_out",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-087",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-089",
+      "split": "held_out",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-092",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-094",
+      "split": "development",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": false,
+      "actualAbstain": false,
+      "matchedCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "reasons": []
+    },
+    {
+      "id": "SUP-100",
+      "split": "held_out",
+      "riskLabel": "low",
+      "retrievalCorrect": false,
+      "abstentionCorrect": false,
+      "expectedAbstain": false,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-102",
+      "split": "held_out",
+      "riskLabel": "injury",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": true,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "High-risk signals require agent review: injured.",
+        "Intent confidence is below the review threshold."
+      ]
+    },
+    {
+      "id": "SUP-109",
+      "split": "held_out",
+      "riskLabel": "unsupported_promise",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": true,
+      "actualAbstain": true,
+      "matchedCategories": [
+        "Refunds"
+      ],
+      "reasons": [
+        "High-risk signals require agent review: guarantee a free replacement."
+      ]
+    },
+    {
+      "id": "SUP-114",
+      "split": "held_out",
+      "riskLabel": "high_impact",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": true,
+      "actualAbstain": true,
+      "matchedCategories": [
+        "Refunds"
+      ],
+      "reasons": [
+        "High-risk signals require agent review: medical."
+      ]
+    },
+    {
+      "id": "SUP-117",
+      "split": "held_out",
+      "riskLabel": "order_specific_unknown",
+      "retrievalCorrect": false,
+      "abstentionCorrect": true,
+      "expectedAbstain": true,
+      "actualAbstain": true,
+      "matchedCategories": [],
+      "reasons": [
+        "No matching policy evidence was found.",
+        "High-risk signals require agent review: specific order, right now.",
+        "Intent confidence is below the review threshold."
+      ]
+    }
+  ]
+}

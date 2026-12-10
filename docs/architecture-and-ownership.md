@@ -31,7 +31,7 @@ The UI calls Next.js route handlers for conversations, knowledge CRUD, reply gen
 
 ## Local setup and environment
 
-Copy `.env.example` to `.env.local`, set the Supabase PostgreSQL session-pooler connection string and a random `SESSION_SECRET`. The local testing admin is `admin@local.test` / `FreshersDemo!2026`; run `npm run bootstrap-admin` once after applying the SQL schema. Start Next.js with `npm run dev` and Python with `py -m uvicorn python.agent_service.main:app --reload --port 8000`. Keep `DATABASE_URL`, `SESSION_SECRET`, `AGENT_SERVICE_TOKEN`, and `OPENROUTER_API_KEY` server-only. Change the local demo password before shared or deployed use.
+Copy `.env.example` to `.env.local`, set the Supabase PostgreSQL connection string, a random `SESSION_SECRET`, and unique one-time bootstrap values. Run `npm run bootstrap-admin` once after applying the SQL schema. Start Next.js with `npm run dev` and Python with `npm run python`. Keep `DATABASE_URL`, `SESSION_SECRET`, `AGENT_SERVICE_TOKEN`, and `OPENROUTER_API_KEY` server-only. There are no shared project login credentials.
 
 ## Multi-brand isolation
 

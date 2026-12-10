@@ -12,11 +12,15 @@ The application uses Next.js for the web experience, server-side APIs, and acces
 - Brand-aware inbox with search, status and priority filters, pagination, queue counts, first-response timing, assignment, and assignment history.
 - Brand-scoped knowledge management with CSV preview/import/export, version history, change reasons, restore, and retrieval-impact preview.
 - Policy-grounded AI drafts through a token-protected Python service, with unsupported-request handling and a manual fallback when AI is unavailable.
+- Structured model output validated against a response/cited-policy-ID schema. Cited IDs must be unique and belong to the retrieved evidence set; one corrective retry is allowed, then the result fails closed.
+- Keyword, pgvector, and reciprocal-rank-fusion hybrid retrieval paths, content-hash invalidation for stale vectors, policy embedding indexing, and a same-case retrieval benchmark command.
 - Ranked intent signals and an explicit heuristic confidence score, displayed with the matching policies so an employee can spot ambiguous cases.
 - Employee-visible policy evidence with brand/category/title/update-date citations. Missing evidence, weak intent confidence, selected high-risk signals, or multiple matching entries in one category block model drafting and ask the employee to review.
 - Chat, email, and phone-script samples. Human review and editing are required before saving a sample to the conversation. The application never sends or auto-sends messages and has no channel delivery tracking or automated escalation path.
 - Approval stores the reviewing employee ID and timestamp with the AI interaction, keeps the final approved text, and records the edited version separately when it differs from the generated sample.
 - AI interaction logs, provider errors, token and latency telemetry, agent feedback, optional cost estimates, and fixed-case retrieval reporting.
+- Operational AI metrics for approval/edit rates, p50/p95 latency, average cost per priced draft, and recorded retrieval strategy.
+- 120 fictional labeled retrieval/abstention cases with development/held-out splits, plus human-annotation harness for generated-answer groundedness and citation correctness.
 - PostgreSQL-backed rate limits, request IDs, readiness diagnostics, bounded provider retries, and idempotent approval writes.
 - Responsive teal, stone, and charcoal interface with a locally bundled support-network wallpaper.
 
@@ -25,7 +29,9 @@ The application uses Next.js for the web experience, server-side APIs, and acces
 - The browser talks to Next.js only. `DATABASE_URL`, session secrets, internal service tokens, and the OpenRouter key remain server-side.
 - Next.js validates sessions and conversation/brand association, then retrieves only the selected brand's policies.
 - Python receives the latest customer message and already-filtered policy context. It does not connect to the database.
-- Retrieval uses deterministic keyword and category matching. It does not use embeddings or a vector database.
+- Keyword retrieval is the measured baseline. pgvector and hybrid retrieval are implemented but their comparative scores are pending a connected Supabase/OpenRouter benchmark run.
+- The 120-case local report measures exact category retrieval and heuristic abstention only. It does not grade generated language. Current keyword held-out exact category match is 70%; labels are project-authored fictional cases and are not representative of real support distributions.
+- The Python service validates response JSON and citation IDs against retrieved policy records and fails closed after one retry. Semantic groundedness still needs human adjudication on captured outputs.
 - Intent ranking uses explicit phrase matches and an uncalibrated heuristic score, not a probability. Thresholds need evaluation against labeled examples before they can support operational claims.
 - Current citations refer to the policy records in the app (brand, category, title, update date); they do not yet carry page/section locations from uploaded documents.
 - The fixed evaluation report checks retrieved policy categories and forbidden retrieved terms. It does not grade generated language or measure customer outcomes.
@@ -43,12 +49,7 @@ The application uses Next.js for the web experience, server-side APIs, and acces
 
 ## Local setup
 
-1. Copy `.env.example` to `.env.local` and set `DATABASE_URL`, `SESSION_SECRET`, and `AGENT_SERVICE_TOKEN`.
-2. Set `DATABASE_URL` in `.env.local` and run `npm run db:push` to apply `supabase/schema.sql` and `supabase/seed.sql` (or run both files in Supabase SQL Editor).
-3. Install Node dependencies and create the Python environment as described in `README.md`.
-4. Run `npm run bootstrap-admin` once to create the initial app administrator.
-5. Start the Next.js app and Python service in separate terminals.
-6. Optionally configure `OPENROUTER_API_KEY`, `OPENROUTER_MODEL`, and input/output token rates.
+See [docs/setup.md](docs/setup.md) for environment configuration, schema migration, bootstrap, service startup, vector indexing, and deployment.
 
 Local bootstrap credentials are documented in `README.md`. Remove the one-time bootstrap environment values after creating the first administrator and replace the demo password before shared use.
 
@@ -57,7 +58,7 @@ Local bootstrap credentials are documented in `README.md`. Remove the one-time b
 1. **Deployment:** apply the current schema to the production Supabase project, configure secrets, deploy both services, and verify a database-backed workflow.
 2. **Account recovery:** implement a secure password reset and administrator-initiated password rotation flow.
 3. **Workspace isolation:** add workspace membership and enforce tenant boundaries in all routes and database operations before supporting multiple customer organizations.
-4. **AI quality:** build a held-out labeled set for intent ranking and response samples; report intent accuracy, abstention/escalation rate, policy adherence, latency, and cost against a human-reviewed baseline.
+4. **AI quality:** expand and independently review the fictional held-out set, capture model outputs, and publish groundedness/citation/abstention rates from independent human adjudication against a human-reviewed baseline.
 5. **Evidence quality:** ingest versioned source documents and preserve section/page anchors so employees can open the exact source passage; add reviewed contradiction and coverage checks.
 6. **Operations at scale:** evaluate managed distributed rate limiting, centralized logs, and asynchronous AI jobs against deployment traffic and reliability needs.
 

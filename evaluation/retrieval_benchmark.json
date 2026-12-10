@@ -1,0 +1,2209 @@
+{
+  "generatedAt": "2026-12-10T19:12:29.846Z",
+  "dataset": "evaluation/labeled_cases.json",
+  "indexedPolicies": 10,
+  "note": "Retrieval-only comparison against fictional intent/category labels. Does not evaluate answer quality or user outcomes.",
+  "overall": {
+    "keyword": {
+      "cases": 120,
+      "exactCategoryMatch": 0.8
+    },
+    "pgvector": {
+      "cases": 120,
+      "exactCategoryMatch": 0.44166666666666665
+    },
+    "hybrid": {
+      "cases": 120,
+      "exactCategoryMatch": 0.49166666666666664
+    }
+  },
+  "heldOut": {
+    "keyword": {
+      "cases": 40,
+      "exactCategoryMatch": 0.7
+    },
+    "pgvector": {
+      "cases": 40,
+      "exactCategoryMatch": 0.5
+    },
+    "hybrid": {
+      "cases": 40,
+      "exactCategoryMatch": 0.675
+    }
+  },
+  "failures": [
+    {
+      "id": "SUP-003",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.361482147409658
+        }
+      ]
+    },
+    {
+      "id": "SUP-004",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.367023801421926
+        }
+      ]
+    },
+    {
+      "id": "SUP-005",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Damaged Products"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-007",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.423181947833123
+        }
+      ]
+    },
+    {
+      "id": "SUP-008",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Damaged Products"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-010",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.585867865792141
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.358911517444408
+        }
+      ]
+    },
+    {
+      "id": "SUP-012",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.407466896061516
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.403111155680534
+        }
+      ]
+    },
+    {
+      "id": "SUP-013",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.460380234421497
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.431841699952488
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.405063545058164
+        }
+      ]
+    },
+    {
+      "id": "SUP-014",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Returns"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-015",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.539351182941075
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.484500672065095
+        }
+      ]
+    },
+    {
+      "id": "SUP-016",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Damaged Products",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Damaged Products",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.467378756229396
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.438922475974206
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.377312815901418
+        }
+      ]
+    },
+    {
+      "id": "SUP-017",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.47001323458315
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.361736390435608
+        }
+      ]
+    },
+    {
+      "id": "SUP-018",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Returns"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-019",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Returns"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-020",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.473916350861402
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.439439485272667
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.415037341151442
+        }
+      ]
+    },
+    {
+      "id": "SUP-021",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.63320443382267
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.414269552318003
+        }
+      ]
+    },
+    {
+      "id": "SUP-022",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.695281443772734
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.360146533407897
+        }
+      ]
+    },
+    {
+      "id": "SUP-024",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.709889717740338
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.431527749084485
+        }
+      ]
+    },
+    {
+      "id": "SUP-025",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.432622349471871
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.371469463354538
+        }
+      ]
+    },
+    {
+      "id": "SUP-027",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.66055371357938
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.442381963954739
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.375248243285884
+        }
+      ]
+    },
+    {
+      "id": "SUP-028",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.673511494542971
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.386556338310142
+        }
+      ]
+    },
+    {
+      "id": "SUP-030",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.661016040652701
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.405970330783779
+        }
+      ]
+    },
+    {
+      "id": "SUP-032",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.396748340278149
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.358811961444808
+        }
+      ]
+    },
+    {
+      "id": "SUP-033",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.379197440879294
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.371880544974833
+        }
+      ]
+    },
+    {
+      "id": "SUP-034",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.591142392896057
+        },
+        {
+          "category": "Cancellation",
+          "similarity": 0.388067244944608
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.364643415242486
+        }
+      ]
+    },
+    {
+      "id": "SUP-035",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.58060754460016
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.447201796945066
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.423729069946776
+        }
+      ]
+    },
+    {
+      "id": "SUP-036",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.518494468494133
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.421277367973615
+        }
+      ]
+    },
+    {
+      "id": "SUP-037",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.396707662235776
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.367071392503117
+        }
+      ]
+    },
+    {
+      "id": "SUP-038",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.546691622638994
+        },
+        {
+          "category": "Cancellation",
+          "similarity": 0.360258788689142
+        }
+      ]
+    },
+    {
+      "id": "SUP-039",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.624430593306131
+        },
+        {
+          "category": "Cancellation",
+          "similarity": 0.404622669057913
+        }
+      ]
+    },
+    {
+      "id": "SUP-040",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Shipping"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-042",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Cancellation"
+      ],
+      "hybridCategories": [
+        "Cancellation"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.563011007356471
+        }
+      ]
+    },
+    {
+      "id": "SUP-044",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Cancellation"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.572115790793364
+        }
+      ]
+    },
+    {
+      "id": "SUP-045",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Cancellation"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Refunds"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Refunds"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.49169897486788
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.373701618395069
+        }
+      ]
+    },
+    {
+      "id": "SUP-048",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Cancellation"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Damaged Products",
+        "Refunds"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Damaged Products",
+        "Refunds"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.649667635453972
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.403077512461849
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.382739858746727
+        }
+      ]
+    },
+    {
+      "id": "SUP-050",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Cancellation"
+      ],
+      "hybridCategories": [
+        "Cancellation"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.521712778012387
+        }
+      ]
+    },
+    {
+      "id": "SUP-053",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.417589587379857
+        }
+      ]
+    },
+    {
+      "id": "SUP-054",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.422300264270673
+        }
+      ]
+    },
+    {
+      "id": "SUP-057",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.457591509536442
+        }
+      ]
+    },
+    {
+      "id": "SUP-058",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Damaged Products"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-060",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.544024591816571
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.360754167539283
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.357595256406828
+        }
+      ]
+    },
+    {
+      "id": "SUP-062",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.429002597934727
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.386929756560824
+        }
+      ]
+    },
+    {
+      "id": "SUP-063",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.464726376194959
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.403695660311119
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.399284521904907
+        }
+      ]
+    },
+    {
+      "id": "SUP-064",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Returns"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-065",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.568118358551945
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.45843827463106
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.351709212215157
+        }
+      ]
+    },
+    {
+      "id": "SUP-066",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Damaged Products",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Damaged Products",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.478690044995854
+        },
+        {
+          "category": "Cancellation",
+          "similarity": 0.387363545906313
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.364104528119982
+        }
+      ]
+    },
+    {
+      "id": "SUP-067",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.469887373934415
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.367421259100187
+        }
+      ]
+    },
+    {
+      "id": "SUP-068",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Returns"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-069",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Returns"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-070",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products",
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.488790143182205
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.425507341301931
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.419687661902281
+        }
+      ]
+    },
+    {
+      "id": "SUP-071",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.651940088165648
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.406712625135853
+        }
+      ]
+    },
+    {
+      "id": "SUP-072",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.703148814328082
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.365546673274297
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.355156430835704
+        }
+      ]
+    },
+    {
+      "id": "SUP-074",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.723819435588366
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.418536090290258
+        },
+        {
+          "category": "Cancellation",
+          "similarity": 0.353537710844351
+        }
+      ]
+    },
+    {
+      "id": "SUP-075",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.450165081079961
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.351596709686702
+        }
+      ]
+    },
+    {
+      "id": "SUP-077",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.663148258495452
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.4470379379629
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.393603153383431
+        }
+      ]
+    },
+    {
+      "id": "SUP-078",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.693055468869061
+        },
+        {
+          "category": "Cancellation",
+          "similarity": 0.389620195259001
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.382520042911389
+        }
+      ]
+    },
+    {
+      "id": "SUP-080",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.675343442015344
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.40005239549837
+        }
+      ]
+    },
+    {
+      "id": "SUP-082",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.394730609141708
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.366103397539459
+        }
+      ]
+    },
+    {
+      "id": "SUP-083",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.377890717148222
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.365200848381847
+        }
+      ]
+    },
+    {
+      "id": "SUP-084",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.579326152061933
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.36913934666923
+        }
+      ]
+    },
+    {
+      "id": "SUP-085",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Refunds",
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.58718573741481
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.458718326317754
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.420659777349915
+        }
+      ]
+    },
+    {
+      "id": "SUP-086",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.51933408483344
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.425552043731815
+        }
+      ]
+    },
+    {
+      "id": "SUP-087",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Returns",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Returns",
+          "similarity": 0.397181885404134
+        },
+        {
+          "category": "Shipping",
+          "similarity": 0.36984505635916
+        }
+      ]
+    },
+    {
+      "id": "SUP-089",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Shipping",
+          "similarity": 0.626837655753013
+        },
+        {
+          "category": "Cancellation",
+          "similarity": 0.358269156803398
+        }
+      ]
+    },
+    {
+      "id": "SUP-090",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Shipping"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-092",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Cancellation"
+      ],
+      "hybridCategories": [
+        "Cancellation"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.368517243906455
+        }
+      ]
+    },
+    {
+      "id": "SUP-094",
+      "split": "development",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Cancellation"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.420655572536017
+        }
+      ]
+    },
+    {
+      "id": "SUP-095",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Cancellation"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Refunds"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Refunds"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.540270108493983
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.38084639714842
+        }
+      ]
+    },
+    {
+      "id": "SUP-097",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Cancellation"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.537880667319298
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.358178425578504
+        }
+      ]
+    },
+    {
+      "id": "SUP-098",
+      "split": "development",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": false,
+      "keywordCategories": [
+        "Cancellation"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Damaged Products",
+        "Refunds"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Damaged Products",
+        "Refunds"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.659165672066094
+        },
+        {
+          "category": "Damaged Products",
+          "similarity": 0.418730889387684
+        },
+        {
+          "category": "Refunds",
+          "similarity": 0.406412733989471
+        }
+      ]
+    },
+    {
+      "id": "SUP-100",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": true,
+      "expectedAbstain": false,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Cancellation"
+      ],
+      "hybridCategories": [
+        "Cancellation"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.463175509892906
+        }
+      ]
+    },
+    {
+      "id": "SUP-102",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": true,
+      "expectedAbstain": true,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Damaged Products"
+      ],
+      "hybridCategories": [
+        "Damaged Products"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.435147378640731
+        }
+      ]
+    },
+    {
+      "id": "SUP-104",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [
+        "Damaged Products"
+      ],
+      "hybridCategories": [
+        "Damaged Products",
+        "Shipping"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Damaged Products",
+          "similarity": 0.361349312331481
+        }
+      ]
+    },
+    {
+      "id": "SUP-106",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Shipping"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-107",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Damaged Products",
+        "Refunds"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Damaged Products",
+        "Refunds"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-108",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Damaged Products"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Damaged Products"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-109",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Refunds"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-112",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Damaged Products"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Damaged Products"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-114",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": true,
+      "hybridExact": false,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Refunds"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-115",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": true,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Shipping"
+      ],
+      "pgvectorCategories": [],
+      "hybridCategories": [
+        "Shipping"
+      ],
+      "vectorSimilarities": []
+    },
+    {
+      "id": "SUP-116",
+      "split": "held_out",
+      "keywordExact": true,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": true,
+      "keywordCategories": [
+        "Refunds"
+      ],
+      "pgvectorCategories": [
+        "Cancellation",
+        "Refunds",
+        "Returns"
+      ],
+      "hybridCategories": [
+        "Cancellation",
+        "Refunds",
+        "Returns"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Refunds",
+          "similarity": 0.533321736086582
+        },
+        {
+          "category": "Cancellation",
+          "similarity": 0.406568849709533
+        },
+        {
+          "category": "Returns",
+          "similarity": 0.358561834274209
+        }
+      ]
+    },
+    {
+      "id": "SUP-117",
+      "split": "held_out",
+      "keywordExact": false,
+      "pgvectorExact": false,
+      "hybridExact": false,
+      "expectedAbstain": true,
+      "keywordCategories": [],
+      "pgvectorCategories": [
+        "Cancellation"
+      ],
+      "hybridCategories": [
+        "Cancellation"
+      ],
+      "vectorSimilarities": [
+        {
+          "category": "Cancellation",
+          "similarity": 0.365079873802579
+        }
+      ]
+    }
+  ]
+}

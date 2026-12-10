@@ -17,6 +17,8 @@ services:
         sync: false
       - key: AGENT_SERVICE_TOKEN
         sync: false
+      - key: RETRIEVAL_STRATEGY
+        value: hybrid
   - type: web
     name: cx-reply-agent
     runtime: python
@@ -33,3 +35,5 @@ services:
         sync: false
       - key: OPENROUTER_MODEL
         value: openai/gpt-4o-mini
+      - key: OPENROUTER_EMBEDDING_MODEL
+        value: openai/text-embedding-3-small

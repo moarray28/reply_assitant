@@ -26,13 +26,14 @@ export async function GET() {
       SELECT required.name, to_regclass('public.' || required.name) IS NOT NULL AS present
       FROM unnest(ARRAY[
         'agents', 'brands', 'knowledge_entries', 'knowledge_entry_versions',
+        'knowledge_entry_embeddings',
         'customers', 'conversations', 'conversation_assignment_logs',
         'messages', 'ai_logs', 'agent_audit_logs', 'rate_limit_buckets'
       ]) AS required(name)`)
     const missingTables = rows.filter((row) => !row.present).map((row) => row.name)
     const expectedColumns = {
       knowledge_entries: ['updated_at'],
-      ai_logs: ['model', 'latency_ms', 'prompt_tokens', 'completion_tokens', 'provider_error', 'estimated_cost_usd', 'decision_trace', 'output_format', 'agent_feedback', 'feedback_note', 'feedback_agent_id', 'feedback_at', 'approved_by_agent_id', 'approved_at'],
+      ai_logs: ['model', 'latency_ms', 'prompt_tokens', 'completion_tokens', 'provider_error', 'estimated_cost_usd', 'decision_trace', 'output_format', 'retrieval_method', 'agent_feedback', 'feedback_note', 'feedback_agent_id', 'feedback_at', 'approved_by_agent_id', 'approved_at'],
     }
     const columnResult = await getPool().query(`
       SELECT table_name, column_name

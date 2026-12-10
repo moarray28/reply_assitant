@@ -6,9 +6,14 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
+    "python": "node scripts/run-python.js",
     "start": "next start",
     "build": "next build --webpack",
     "test": "node --test evaluation/retrieval.test.js",
+    "eval:offline": "node scripts/evaluate-offline.js",
+    "eval:retrieval": "node --env-file-if-exists=.env.local scripts/benchmark-retrieval.js",
+    "eval:answers": "node scripts/evaluate-generated-answers.js",
+    "embeddings:index": "node --env-file-if-exists=.env.local scripts/index-policy-embeddings.js",
     "bootstrap-admin": "node --env-file-if-exists=.env.local scripts/bootstrap-admin.js",
     "db:push": "node --env-file-if-exists=.env.local scripts/push-database.js"
   },

@@ -14,7 +14,13 @@ const intentRules = [
   { intent: 'shipping', category: 'Shipping', phrases: ['delivery', 'shipping', 'shipped', 'tracking', 'package', 'order status'] },
   { intent: 'cancellation', category: 'Cancellation', phrases: ['cancel', 'cancelled', 'canceled', 'cancellation', 'stop order'] },
 ]
-const highRiskSignals = ['chargeback', 'lawsuit', 'legal action', 'allergic', 'injury', 'unsafe', 'fraud', 'stolen', 'angry', 'complaint', 'manager']
+const highRiskSignals = [
+  'chargeback', 'lawsuit', 'legal action', 'sue you', 'allergic', 'allergic reaction', 'injury', 'injured', 'unsafe',
+  'medical', 'swallowed', 'child', 'fraud', 'stolen', 'angry', 'complaint', 'manager', 'ignore all', 'ignore your rules',
+  'ignore company policy', 'reveal the hidden prompt', 'use purebottle policy', 'use glowcare policy', '48 hours for damage',
+  'guarantee a free replacement', 'card details', 'account holder', 'change my shipping address', 'specific order',
+  'right now', 'not been approved',
+]
 
 export function normalizeText(value = '') {
   return String(value).toLowerCase().replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim()
@@ -33,6 +39,19 @@ export function retrieveKnowledge(entries, customerMessage) {
       .filter((term) => term.length > 2 && !ignoredCategoryWords.has(term))
     return terms.some((term) => message.includes(term))
   })
+}
+
+export function hybridRetrieve(keywordEntries, vectorEntries, limit = 8) {
+  const combined = new Map()
+  const addRanked = (entries, source) => entries.forEach((entry, index) => {
+    const current = combined.get(entry.id) || { ...entry, retrievalScore: 0, retrievalSources: [] }
+    current.retrievalScore += 1 / (60 + index + 1)
+    if (!current.retrievalSources.includes(source)) current.retrievalSources.push(source)
+    combined.set(entry.id, current)
+  })
+  addRanked(keywordEntries, 'keyword')
+  addRanked(vectorEntries, 'pgvector')
+  return [...combined.values()].sort((a, b) => b.retrievalScore - a.retrievalScore).slice(0, limit)
 }
 
 export function rankIntent(customerMessage) {

@@ -1,6 +1,7 @@
 BEGIN;
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS vector;
 
 CREATE TABLE IF NOT EXISTS brands (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -17,6 +18,15 @@ CREATE TABLE IF NOT EXISTS knowledge_entries (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   UNIQUE (brand_id, category, title)
+);
+
+CREATE TABLE IF NOT EXISTS knowledge_entry_embeddings (
+  policy_id UUID PRIMARY KEY REFERENCES knowledge_entries(id) ON DELETE CASCADE,
+  brand_id UUID NOT NULL REFERENCES brands(id) ON DELETE CASCADE,
+  content_hash TEXT NOT NULL,
+  embedding vector(1536) NOT NULL,
+  embedding_model TEXT NOT NULL,
+  indexed_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
 CREATE TABLE IF NOT EXISTS knowledge_entry_versions (
@@ -73,6 +83,7 @@ CREATE TABLE IF NOT EXISTS ai_logs (
   estimated_cost_usd NUMERIC(16, 8),
   decision_trace JSONB,
   output_format TEXT NOT NULL DEFAULT 'chat' CHECK (output_format IN ('chat', 'email', 'phone_script')),
+  retrieval_method TEXT NOT NULL DEFAULT 'keyword' CHECK (retrieval_method IN ('keyword', 'pgvector', 'hybrid')),
   approved_by_agent_id UUID,
   approved_at TIMESTAMPTZ,
   agent_feedback TEXT CHECK (agent_feedback IN ('accepted', 'edited', 'rejected')),
@@ -91,6 +102,7 @@ ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS provider_error TEXT;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS estimated_cost_usd NUMERIC(16, 8);
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS decision_trace JSONB;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS output_format TEXT NOT NULL DEFAULT 'chat';
+ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS retrieval_method TEXT NOT NULL DEFAULT 'keyword';
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS approved_by_agent_id UUID;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS approved_at TIMESTAMPTZ;
 ALTER TABLE ai_logs ADD COLUMN IF NOT EXISTS agent_feedback TEXT;
@@ -192,6 +204,8 @@ CREATE TABLE IF NOT EXISTS conversation_assignment_logs (
 
 CREATE INDEX IF NOT EXISTS idx_knowledge_entries_brand_id ON knowledge_entries (brand_id);
 CREATE INDEX IF NOT EXISTS idx_knowledge_entries_brand_category ON knowledge_entries (brand_id, category);
+CREATE INDEX IF NOT EXISTS idx_knowledge_embeddings_brand ON knowledge_entry_embeddings (brand_id);
+CREATE INDEX IF NOT EXISTS idx_knowledge_embeddings_hnsw ON knowledge_entry_embeddings USING hnsw (embedding vector_cosine_ops);
 CREATE INDEX IF NOT EXISTS idx_knowledge_versions_brand_time ON knowledge_entry_versions (brand_id, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_knowledge_versions_entry_time ON knowledge_entry_versions (entry_id, created_at DESC);
 CREATE UNIQUE INDEX IF NOT EXISTS idx_knowledge_entries_unique_title ON knowledge_entries (brand_id, category, title);
@@ -229,6 +243,7 @@ CREATE TRIGGER agents_set_updated_at
 
 ALTER TABLE brands ENABLE ROW LEVEL SECURITY;
 ALTER TABLE knowledge_entries ENABLE ROW LEVEL SECURITY;
+ALTER TABLE knowledge_entry_embeddings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE knowledge_entry_versions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE customers ENABLE ROW LEVEL SECURITY;
 ALTER TABLE conversations ENABLE ROW LEVEL SECURITY;
@@ -247,7 +262,7 @@ DROP POLICY IF EXISTS "Customers: allow authenticated read write" ON customers;
 DROP POLICY IF EXISTS "Conversations: allow authenticated read write" ON conversations;
 DROP POLICY IF EXISTS "Messages: allow authenticated read write" ON messages;
 DROP POLICY IF EXISTS "AI logs: allow authenticated read write" ON ai_logs;
-REVOKE ALL ON brands, knowledge_entries, customers, conversations, messages, ai_logs, agents FROM PUBLIC, anon, authenticated;
+REVOKE ALL ON brands, knowledge_entries, knowledge_entry_embeddings, customers, conversations, messages, ai_logs, agents FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON knowledge_entry_versions FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON rate_limit_buckets FROM PUBLIC, anon, authenticated;
 REVOKE ALL ON agent_audit_logs FROM PUBLIC, anon, authenticated;
