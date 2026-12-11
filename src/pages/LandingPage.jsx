@@ -13,34 +13,35 @@ function BrandMark() {
 
 function WorkflowPreview() {
   return (
-    <div className="landing-preview-wrap" aria-label="Illustrative product workflow preview">
-      <div className="landing-orbit landing-orbit-one" />
-      <div className="landing-orbit landing-orbit-two" />
-      <article className="landing-preview-card">
-        <div className="preview-topline">
-          <span className="preview-brand"><span className="preview-brand-icon">✳</span> GlowCare <span className="preview-divider">/</span> Draft workspace</span>
-          <span className="preview-fake-status"><i /> Human review</span>
+    <div className="landing-preview-wrap">
+      <div className="workflow-board">
+        <div className="workflow-board-top">
+          <div className="workflow-board-title"><span className="workflow-board-mark">CX</span><span>REPLY WORKFLOW <small>ILLUSTRATIVE CASE</small></span></div>
+          <span className="workflow-board-id">CASE · 0048</span>
         </div>
-        <div className="preview-content">
-          <div className="preview-case-label">FICTIONAL EXAMPLE <span>·</span> ORDER ISSUE</div>
-          <div className="preview-customer">
-            <span className="preview-avatar">C</span>
-            <p>“My order arrived damaged. What can I do?”</p>
+        <div className="workflow-board-body">
+          <div className="workflow-request">
+            <span className="workflow-step-tag"><b>01</b> INCOMING MESSAGE</span>
+            <div className="workflow-message"><span className="workflow-message-mark">C</span><p>“My order arrived damaged. What are my options?”</p></div>
+            <div className="workflow-intent"><span>Intent ranked</span><strong>Damaged item</strong><span className="workflow-risk">Review required</span></div>
           </div>
-          <div className="preview-evidence">
-            <div className="preview-evidence-icon">↗</div>
-            <div><span>RETRIEVED POLICY</span><strong>Damaged items <em>· v2</em></strong></div>
-            <span className="preview-match">Current</span>
+          <div className="workflow-route" aria-hidden="true"><span /><i>›</i></div>
+          <div className="workflow-policy">
+            <span className="workflow-step-tag"><b>02</b> POLICY EVIDENCE</span>
+            <div className="workflow-policy-selected"><span className="workflow-doc-icon">▤</span><span><small>GLOWCARE · CURRENT VERSION</small><strong>Damaged products</strong><em>Policy v2 · section 1</em></span><b className="workflow-check">✓</b></div>
+            <div className="workflow-policy-muted"><span className="workflow-doc-icon">▤</span><span><small>ALSO SEARCHED</small><strong>Returns &amp; exchanges</strong></span></div>
           </div>
-          <div className="preview-draft">
-            <div className="preview-draft-heading"><span className="preview-ai-mark">✳</span> Suggested response <span className="preview-editable">Editable</span></div>
-            <p>I’m sorry your order arrived damaged. I can help you check the next steps under our damaged-item policy.</p>
-            <div className="preview-citation"><span>↳</span> Damaged items · v2 · paragraph 1</div>
+          <div className="workflow-connector" aria-hidden="true"><span /></div>
+          <div className="workflow-draft">
+            <div className="workflow-draft-top"><span className="workflow-step-tag"><b>03</b> CITED DRAFT</span><span className="workflow-format">CHAT REPLY</span></div>
+            <p>I’m sorry your order arrived damaged. I can help you review the next steps in our damaged-products policy.</p>
+            <div className="workflow-citation"><span>↳</span> Damaged products · v2 · section 1</div>
+            <div className="workflow-review"><span className="workflow-review-icon">04</span><span><strong>Employee review</strong><small>Edit · approve · save internally</small></span><span className="workflow-review-arrow">→</span></div>
           </div>
-          <div className="preview-actions"><span>Review evidence</span><span className="preview-approve">Edit draft <b>→</b></span></div>
         </div>
-      </article>
-      <div className="landing-preview-note"><span className="preview-note-dot" /> One grounded draft. A person makes the call.</div>
+        <div className="workflow-board-foot"><span><i /> Evidence-linked</span><span>Sample only · no message is sent</span></div>
+      </div>
+      <p className="workflow-caption"><span>WORKFLOW PREVIEW</span> Fictional case. Real product flow.</p>
     </div>
   )
 }
