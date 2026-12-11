@@ -479,3 +479,39 @@ a { color: inherit; text-decoration: none; }
   .workflow-caption { font-size:7px; }
 }
 @media (prefers-reduced-motion: reduce) { .workflow-route span::after, .workflow-connector span::after { animation:none; } }
+
+/* Third accent: dark royal blue for navigation, focus, links, and evidence. */
+:root {
+  --royal-blue: #29457f;
+  --royal-blue-strong: #203662;
+  --royal-blue-soft: #e9eef8;
+  --royal-blue-line: #cbd6e9;
+}
+:focus-visible { outline: 2px solid var(--royal-blue); outline-offset: 2px; }
+.nav-link-active { color:var(--royal-blue-strong); border-color:var(--royal-blue-line); background:var(--royal-blue-soft); }
+.nav-icon, .eyebrow { color:var(--royal-blue); }
+.avatar { border-color:#cbd6e9; color:var(--royal-blue); background:var(--royal-blue-soft); }
+.dark-input:focus, .dark-textarea:focus, .dark-select:focus { border-color:#637da9; box-shadow:0 0 0 3px #29457f1c; }
+.btn-secondary:hover { border-color:#aab9d4; color:var(--royal-blue-strong); background:#f2f5fb; }
+.queue-chip-active { border-color:#c2cfe5; color:var(--royal-blue-strong); background:var(--royal-blue-soft); }
+.conversation-item-active { border-color:#c4d0e5; background:linear-gradient(100deg,#edf1f9,#f8faf7); box-shadow:inset 2px 0 var(--royal-blue); }
+.retrieval-strip { border-color:#d5deed; color:#536681; background:#f2f5fa; }
+.retrieval-label { color:var(--royal-blue); }
+.login-shield { color:var(--royal-blue); }
+.landing-page { --land-blue:var(--royal-blue); --land-blue-soft:var(--royal-blue-soft); --land-blue-line:var(--royal-blue-line); }
+.landing-signin { border-color:var(--land-blue-line); color:var(--land-blue-strong, var(--royal-blue-strong)); background:#f5f7fc; }
+.landing-secondary-cta, .landing-secondary-cta span, .landing-footer-link span { color:var(--royal-blue); }
+.landing-chart-tag { border-color:#d6deec; color:#596d8c; background:#f3f5fa; }
+.landing-bar-track i { background:linear-gradient(90deg,#29457f,#7891bd); }
+.landing-chart-title h3 { color:#334d76; }
+.landing-chart-source a, .landing-stat-source a { color:var(--royal-blue); }
+.workflow-route, .workflow-route i, .workflow-citation, .workflow-review-arrow { color:var(--royal-blue); }
+.workflow-route span, .workflow-connector span { background:#b6c4dd; }
+.workflow-route span::after, .workflow-connector span::after { background:#45689f; box-shadow:0 0 0 3px #45689f20; }
+.workflow-step-tag b, .workflow-review-icon { color:#fff; background:var(--royal-blue); }
+.workflow-policy-selected { border-color:#cbd6e9; background:#f3f5fa; }
+.workflow-doc-icon { border-color:#d6dfed; color:var(--royal-blue); background:#e9eef8; }
+.workflow-policy-selected em { color:#5f7394; }
+.workflow-citation { border-color:#d9e0ec; }
+.workflow-board-foot > span:first-child { color:var(--royal-blue); }
+.workflow-caption span { color:var(--royal-blue); }
