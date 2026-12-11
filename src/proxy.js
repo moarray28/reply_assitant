@@ -17,7 +17,9 @@ async function readSession(request) {
 export async function proxy(request) {
   const { pathname } = request.nextUrl
   const session = await readSession(request)
-  const protectedPath = pathname === '/' || pathname.startsWith('/knowledge') || pathname.startsWith('/agents') || pathname.startsWith('/insights')
+  // The root route is public and renders the landing page for signed-out
+  // visitors; the page itself renders the inbox when a valid session exists.
+  const protectedPath = pathname.startsWith('/knowledge') || pathname.startsWith('/agents') || pathname.startsWith('/insights')
   if (!session && protectedPath) return NextResponse.redirect(new URL('/login', request.url))
   if (session && pathname === '/login') return NextResponse.redirect(new URL('/', request.url))
   if (session?.role !== 'admin' && pathname.startsWith('/agents')) return NextResponse.redirect(new URL('/', request.url))
