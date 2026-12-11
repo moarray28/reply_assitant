@@ -2,7 +2,7 @@ import './globals.css'
 
 export const metadata = {
   title: 'CX Reply Assistant',
-  description: 'A brand-aware customer support workspace for grounded, human-reviewed replies.',
+  description: 'Find current brand policy, prepare an evidence-based customer response, and keep the employee in control.',
 }
 
 export default function RootLayout({ children }) {
